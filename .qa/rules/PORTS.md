@@ -114,6 +114,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8430 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /mcp, /voice, /auth mounts |
 |  | 8431 | agent server (backend/agent_server.py, create_antigravity_app): /default, /interrupt, /subagents, /health |
 | copilotkit-built-in-agent-angular (`built-in-agent/angular`) | 4350 | frontend (ng serve) |
+|  | 4351 | ng serve for frontend-headless/ (Headless UI page only) |
 |  | 8450 | Copilot Runtime (frontend/server.ts): /api/copilotkit (Intelligence) and /api/copilotkit-builtin |
 |  | 8451 | Express single-route sample runtime |
 |  | 8452 | snippet runtime: Copilot Runtime — Setting up the runtime |
