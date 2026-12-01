@@ -1,0 +1,695 @@
+{
+  "ranAt": "2026-09-18T07:02:55.313Z",
+  "baseline": false,
+  "docsRoot": "https://docs.copilotkit.ai/quickstart",
+  "pages": [
+    {
+      "docPath": "/backend/runtime-endpoints",
+      "url": "https://docs.copilotkit.ai/backend/runtime-endpoints.md",
+      "routes": [
+        "/backend/runtime-endpoints"
+      ],
+      "title": "Runtime HTTP endpoints",
+      "sha256": "bbd3ced7d87fc0c625d03394cdcbab2c74fc5317bd40860310bd61e7a304d84a",
+      "bytes": 22564,
+      "lines": 550,
+      "previousSha256": "7dac576d83f3692f51d029f32840412cdd8ed3c3e612da864d68201ddd19f3f3",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 217,
+          "lines": [
+            {
+              "op": "context",
+              "text": "Threads capability, not license metadata. Complete these steps so Runtime info",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "advertises those features and the Inspector can load saved history.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "### Start with your coding agent",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Use this prompt to configure Intelligence and verify that your Runtime exposes Rich Threads.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "### Copy this prompt into your coding agent",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```text",
+              "kind": "fence-open"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Start with your coding agent"
+        },
+        {
+          "startLine": 228,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "npx --yes copilotkit@latest onboard start --intent add-rich-threads",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "If it requires a CopilotKit CLI session check, you have permission to run it. Never reveal credentials or send optional diagnostic feedback reports.",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "If it requires a CopilotKit CLI session check, you have permission to run it. Never reveal credentials.",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<Steps>",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Copy this prompt into your coding agent",
+          "language": "text"
+        },
+        {
+          "startLine": 431,
+          "lines": [
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<Callout type=\"warn\" title=\"`basePath` is required, in both modes\">",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "The Express and single-route handlers each throw at mount time when `basePath` is missing —",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "`basePath must be provided for Express endpoint` and `... for single-route endpoint`",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "respectively — so the server fails to start rather than serving on the wrong paths. Give it",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "the same path the route is mounted at.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  The Express and single-route handlers each throw at mount time when `basePath`",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  is missing — `basePath must be provided for Express endpoint` and `... for",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  single-route endpoint` respectively — so the server fails to start rather than",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  serving on the wrong paths. Give it the same path the route is mounted at.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<Callout type=\"warn\" title=\"Keep every runtime import on `/v2`\">",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "Import the runtime from `@copilotkit/runtime/v2` (and the Express adapter from",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "`@copilotkit/runtime/v2/express`). Reaching into the package root, `@copilotkit/runtime`,",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "gets you the v1 surface: a `CopilotRuntime` built there does not serve these routes, and the",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "mismatch shows up as routes that 404 rather than as an import error.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  Import the runtime from `@copilotkit/runtime/v2` (and the Express adapter from",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `@copilotkit/runtime/v2/express`). Reaching into the package root,",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `@copilotkit/runtime`, gets you the v1 surface: a `CopilotRuntime` built there",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  does not serve these routes, and the mismatch shows up as routes that 404",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  rather than as an import error.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The optional Inspector metadata operation uses the same endpoint with this",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Single-route mode"
+        }
+      ]
+    },
+    {
+      "docPath": "/quickstart",
+      "url": "https://docs.copilotkit.ai/quickstart.md",
+      "routes": [
+        "/",
+        "/quickstart",
+        "/doc-sync"
+      ],
+      "title": "Introduction",
+      "sha256": "2cfa502ac5424060669ef1bae1626cb530922b1b6a9f0e00f7de7531054cab2f",
+      "bytes": 9371,
+      "lines": 295,
+      "previousSha256": "e0bddc56f11f5407e3dc0d0a574cf25689ff53a39c19d4df00eaea71640bf759",
+      "outcome": "changed",
+      "severity": "medium",
+      "hunks": [
+        {
+          "startLine": 4,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Start with your coding agent",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Use this prompt to build a working chat with CopilotKit's built-in agent. Your coding agent will follow this guide in your project, or you can work through the manual steps below.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Ask your coding agent to follow the setup steps on this page for your selected framework and frontend.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Prerequisites",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Before you begin, you'll need the following:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Start with your coding agent"
+        }
+      ]
+    },
+    {
+      "docPath": "/advanced-configuration",
+      "url": "https://docs.copilotkit.ai/advanced-configuration.md",
+      "routes": [
+        "/advanced-configuration"
+      ],
+      "title": "Advanced Configuration",
+      "sha256": "65adfb543edeb6418f5bea120ca1463bdae36d60981c44646ac49c30c9502d2a",
+      "bytes": 5734,
+      "lines": 149,
+      "previousSha256": "65adfb543edeb6418f5bea120ca1463bdae36d60981c44646ac49c30c9502d2a",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/agent-app-context",
+      "url": "https://docs.copilotkit.ai/agent-app-context.md",
+      "routes": [
+        "/agent-app-context"
+      ],
+      "title": "Agent Context",
+      "sha256": "80245f0568c8149eec91d61b02fe1c900188423091fe0533c833d9164ac843be",
+      "bytes": 4514,
+      "lines": 142,
+      "previousSha256": "80245f0568c8149eec91d61b02fe1c900188423091fe0533c833d9164ac843be",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/auth",
+      "url": "https://docs.copilotkit.ai/auth.md",
+      "routes": [
+        "/auth"
+      ],
+      "title": "Authentication",
+      "sha256": "1cd791c0fb30d6018dc53d4c929f446b8aa7933cb66270b59b90fd0dc0759bdd",
+      "bytes": 17888,
+      "lines": 365,
+      "previousSha256": "1cd791c0fb30d6018dc53d4c929f446b8aa7933cb66270b59b90fd0dc0759bdd",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/backend/ag-ui",
+      "url": "https://docs.copilotkit.ai/backend/ag-ui.md",
+      "routes": [
+        "/backend/ag-ui"
+      ],
+      "title": "Connect AG-UI agents",
+      "sha256": "4507db28452fd2976db0842ebb8299565386fb0a1f25e908ffd23e8f9f0f8942",
+      "bytes": 3916,
+      "lines": 125,
+      "previousSha256": "4507db28452fd2976db0842ebb8299565386fb0a1f25e908ffd23e8f9f0f8942",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/backend/agent-runner",
+      "url": "https://docs.copilotkit.ai/backend/agent-runner.md",
+      "routes": [
+        "/backend/agent-runner"
+      ],
+      "title": "AgentRunner and persistence",
+      "sha256": "988f142517df091fe008040a4454926c42da5e1bbadd70e4ab4bf4ad8bf2b777",
+      "bytes": 12859,
+      "lines": 249,
+      "previousSha256": "988f142517df091fe008040a4454926c42da5e1bbadd70e4ab4bf4ad8bf2b777",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/backend/copilot-runtime",
+      "url": "https://docs.copilotkit.ai/backend/copilot-runtime.md",
+      "routes": [
+        "/backend/copilot-runtime"
+      ],
+      "title": "Copilot Runtime",
+      "sha256": "bf6de63de8a7ec1337c743b73783805e938145906614e622be0517b30d392a3e",
+      "bytes": 15330,
+      "lines": 349,
+      "previousSha256": "bf6de63de8a7ec1337c743b73783805e938145906614e622be0517b30d392a3e",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/backend/custom-agent",
+      "url": "https://docs.copilotkit.ai/backend/custom-agent.md",
+      "routes": [
+        "/backend/custom-agent"
+      ],
+      "title": "Use any model router",
+      "sha256": "084b6e20f04d63c9d2924719774238a91f005f433b0dfc389fda8304185b9987",
+      "bytes": 17839,
+      "lines": 563,
+      "previousSha256": "084b6e20f04d63c9d2924719774238a91f005f433b0dfc389fda8304185b9987",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/custom-look-and-feel/headless-ui",
+      "url": "https://docs.copilotkit.ai/custom-look-and-feel/headless-ui.md",
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "title": "Headless UI",
+      "sha256": "16e83023e7c73841f0ac77450c02287be3bdd31b2be81d670dcb601f2e52ada5",
+      "bytes": 4507,
+      "lines": 167,
+      "previousSha256": "16e83023e7c73841f0ac77450c02287be3bdd31b2be81d670dcb601f2e52ada5",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/custom-look-and-feel/slots",
+      "url": "https://docs.copilotkit.ai/custom-look-and-feel/slots.md",
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "title": "Slots",
+      "sha256": "f52f4d479b8620f2ee18f9f51c0b9edffe243ac243f30135befd9dd7991e73c0",
+      "bytes": 10416,
+      "lines": 315,
+      "previousSha256": "f52f4d479b8620f2ee18f9f51c0b9edffe243ac243f30135befd9dd7991e73c0",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/frontend-tools",
+      "url": "https://docs.copilotkit.ai/frontend-tools.md",
+      "routes": [
+        "/frontend-tools"
+      ],
+      "title": "Frontend Tools",
+      "sha256": "e183053a34722714601ded9af5251bf57715262df6336669022794b08a906945",
+      "bytes": 2002,
+      "lines": 58,
+      "previousSha256": "e183053a34722714601ded9af5251bf57715262df6336669022794b08a906945",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/generative-ui/tool-rendering",
+      "url": "https://docs.copilotkit.ai/generative-ui/tool-rendering.md",
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "title": "Tool Rendering",
+      "sha256": "678dda879de3dbcd44719d57ba3ede56d90ba66611a78507912c0defdc1df6dc",
+      "bytes": 3619,
+      "lines": 109,
+      "previousSha256": "678dda879de3dbcd44719d57ba3ede56d90ba66611a78507912c0defdc1df6dc",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/generative-ui/your-components/display-only",
+      "url": "https://docs.copilotkit.ai/generative-ui/your-components/display-only.md",
+      "routes": [
+        "/generative-ui/your-components/display-only"
+      ],
+      "title": "Your Components · Display-only",
+      "sha256": "1925d026b0cb3f76991aacc4c83c8bdb4cf471e817fa846b00eba8e43f1c3573",
+      "bytes": 2494,
+      "lines": 90,
+      "previousSha256": "1925d026b0cb3f76991aacc4c83c8bdb4cf471e817fa846b00eba8e43f1c3573",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/generative-ui/your-components/interactive",
+      "url": "https://docs.copilotkit.ai/generative-ui/your-components/interactive.md",
+      "routes": [
+        "/generative-ui/your-components/interactive"
+      ],
+      "title": "Your Components · Interactive",
+      "sha256": "58a13e84bc52d77faf3b9f5b15ccd09fbbc9978e0c266868e244f3bc55201c8e",
+      "bytes": 2673,
+      "lines": 73,
+      "previousSha256": "58a13e84bc52d77faf3b9f5b15ccd09fbbc9978e0c266868e244f3bc55201c8e",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/headless-threads",
+      "url": "https://docs.copilotkit.ai/headless-threads.md",
+      "routes": [
+        "/headless-threads"
+      ],
+      "title": "Headless Threads",
+      "sha256": "583c8865e3a06ba942fbd727f8b690112fd4b66fdca3945e6e19e5c259bb5365",
+      "bytes": 11643,
+      "lines": 249,
+      "previousSha256": "583c8865e3a06ba942fbd727f8b690112fd4b66fdca3945e6e19e5c259bb5365",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/inspector",
+      "url": "https://docs.copilotkit.ai/inspector.md",
+      "routes": [
+        "/inspector"
+      ],
+      "title": "Inspector",
+      "sha256": "98b3ec39c354849fe0bdaba3798826383796447607d7d4e130dea4b8a560af51",
+      "bytes": 9439,
+      "lines": 188,
+      "previousSha256": "98b3ec39c354849fe0bdaba3798826383796447607d7d4e130dea4b8a560af51",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/model-selection",
+      "url": "https://docs.copilotkit.ai/model-selection.md",
+      "routes": [
+        "/model-selection"
+      ],
+      "title": "Model Selection",
+      "sha256": "374fe8cc4583ad99dc738d48140f4ed9a9ae2c86b27fc6f1f949f3b7ace60357",
+      "bytes": 6603,
+      "lines": 206,
+      "previousSha256": "374fe8cc4583ad99dc738d48140f4ed9a9ae2c86b27fc6f1f949f3b7ace60357",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/prebuilt-components",
+      "url": "https://docs.copilotkit.ai/prebuilt-components.md",
+      "routes": [
+        "/prebuilt-components"
+      ],
+      "title": "Prebuilt Components",
+      "sha256": "c9ee1e8bc466a8d17a60aed87d5620031c2f645f7f605c401e2157c38df1404c",
+      "bytes": 3213,
+      "lines": 131,
+      "previousSha256": "c9ee1e8bc466a8d17a60aed87d5620031c2f645f7f605c401e2157c38df1404c",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/prebuilt-components/copilot-threads-drawer",
+      "url": "https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer.md",
+      "routes": [
+        "/prebuilt-components/copilot-threads-drawer"
+      ],
+      "title": "Threads Drawer",
+      "sha256": "26221fd0af627633e42dd3182b2458a92f6c1281d83cc4ea0487ac06d1f53b1d",
+      "bytes": 7237,
+      "lines": 160,
+      "previousSha256": "26221fd0af627633e42dd3182b2458a92f6c1281d83cc4ea0487ac06d1f53b1d",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/programmatic-control",
+      "url": "https://docs.copilotkit.ai/programmatic-control.md",
+      "routes": [
+        "/programmatic-control"
+      ],
+      "title": "Programmatic Control",
+      "sha256": "7e716fe5eb0082a75e8aad8c007ab615366a9e92bde9d296020e330441442a03",
+      "bytes": 13349,
+      "lines": 475,
+      "previousSha256": "7e716fe5eb0082a75e8aad8c007ab615366a9e92bde9d296020e330441442a03",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/server-tools",
+      "url": "https://docs.copilotkit.ai/server-tools.md",
+      "routes": [
+        "/server-tools"
+      ],
+      "title": "Server Tools",
+      "sha256": "934c73c131b96276872712a547e69b5b3547619cb0f699235eaed7af48d026d4",
+      "bytes": 7404,
+      "lines": 198,
+      "previousSha256": "934c73c131b96276872712a547e69b5b3547619cb0f699235eaed7af48d026d4",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/shared-state",
+      "url": "https://docs.copilotkit.ai/shared-state.md",
+      "routes": [
+        "/shared-state"
+      ],
+      "title": "Shared State",
+      "sha256": "7b921b5a411affa529dc6e445aed0b79fb963d72a7de076bb79f925300b0cfc2",
+      "bytes": 3680,
+      "lines": 122,
+      "previousSha256": "7b921b5a411affa529dc6e445aed0b79fb963d72a7de076bb79f925300b0cfc2",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/threads-lifecycle",
+      "url": "https://docs.copilotkit.ai/threads-lifecycle.md",
+      "routes": [
+        "/threads-lifecycle"
+      ],
+      "title": "Thread & History Lifecycle",
+      "sha256": "a457a7d1ac68b01aff7ee84e0a888874d14a45a58e7f6977cddf3d2f016aadf5",
+      "bytes": 15681,
+      "lines": 257,
+      "previousSha256": "a457a7d1ac68b01aff7ee84e0a888874d14a45a58e7f6977cddf3d2f016aadf5",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    }
+  ],
+  "sitemap": {
+    "newUnmapped": [],
+    "confirmedRemoved": [],
+    "urlsUnderRoot": 0
+  },
+  "counts": {
+    "unchanged": 22,
+    "changed": 2,
+    "new": 0,
+    "missing": 0,
+    "unstable": 0,
+    "error": 0
+  },
+  "highest": "high",
+  "durationMs": 2185
+}

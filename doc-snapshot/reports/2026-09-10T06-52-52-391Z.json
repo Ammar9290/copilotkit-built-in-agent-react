@@ -1,0 +1,24 @@
+{
+  "ranAt": "2026-09-10T06:52:52.391Z",
+  "baseline": false,
+  "aborted": {
+    "reason": "Could not read the manifest: manifest.json is not valid JSON: Expected double-quoted property name in JSON at position 75 (line 4 column 1)"
+  },
+  "docsRoot": "https://docs.copilotkit.ai/quickstart",
+  "pages": [],
+  "sitemap": {
+    "newUnmapped": [],
+    "confirmedRemoved": [],
+    "urlsUnderRoot": 0
+  },
+  "counts": {
+    "unchanged": 0,
+    "changed": 0,
+    "new": 0,
+    "missing": 0,
+    "unstable": 0,
+    "error": 24
+  },
+  "highest": "none",
+  "durationMs": 0
+}

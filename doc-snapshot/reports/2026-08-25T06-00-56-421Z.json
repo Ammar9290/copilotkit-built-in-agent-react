@@ -1,0 +1,4693 @@
+{
+  "ranAt": "2026-08-25T06:00:56.421Z",
+  "baseline": false,
+  "docsRoot": "https://docs.copilotkit.ai/quickstart",
+  "pages": [
+    {
+      "docPath": "/auth",
+      "url": "https://docs.copilotkit.ai/auth.md",
+      "routes": [
+        "/auth"
+      ],
+      "title": "Authentication",
+      "sha256": "101125dc7274e50457782061b79a38e33f0c49a1919501faea3b1f2df80e2c67",
+      "bytes": 17880,
+      "lines": 365,
+      "previousSha256": "93a4d207d91cd544185e7bff471d75a320ffd758eb6e552fa5122b17ea2bb65c",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 17,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "If you don't need any of those, skip auth entirely. The agent runs anonymously and the frontend never has to care about tokens.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "<WhenFrameworkHas flag=\"auth_pattern\" equals=\"runtime-onrequest\">",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "## Frontend",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "Pass your token via the `headers` prop on `<CopilotKit>`. CopilotKit forwards every request with that header attached.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "```tsx title=\"frontend/src/app/page.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "import { CopilotKit } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "<CopilotKit",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  runtimeUrl=\"/api/copilotkit\"",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  headers={{",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    Authorization: `Bearer ${userToken}`,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  }}",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": ">",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  <YourApp />",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "</CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "## Backend",
+              "kind": "heading"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "Wire authentication into the V2 runtime via the `onRequest` hook. The hook runs before any agent code and operates on the raw `Request`, so it's the right place to read the `Authorization` header, run your verifier, and either let the request through or short-circuit with a 401:",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "```ts title=\"app/api/copilotkit/[[...slug]]/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "import type { NextRequest } from \"next/server\";",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "import {",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  CopilotRuntime,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  createCopilotRuntimeHandler,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "} from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "const runtime = new CopilotRuntime({ agents: { default: myAgent } });",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "const handler = createCopilotRuntimeHandler({",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  runtime,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  basePath: \"/api/copilotkit\",",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  hooks: {",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    onRequest: ({ request }) => {",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "      const authHeader = request.headers.get(\"authorization\");",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "      if (!authHeader?.startsWith(\"Bearer \")) {",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "        throw new Response(",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "          JSON.stringify({ error: \"unauthorized\" }),",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "          { status: 401, headers: { \"content-type\": \"application/json\" } },",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "        );",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "      }",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "      const token = authHeader.slice(\"Bearer \".length);",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "      const user = verifyJwt(token); // your validation",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "      // attach user to request-scoped context here",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    },",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  },",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "export const POST = (req: NextRequest) => handler(req);",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "export const GET = (req: NextRequest) => handler(req);",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "> The V1 Next.js adapter (`copilotRuntimeNextJSAppRouterEndpoint`) does not forward the `hooks` option. Use `createCopilotRuntimeHandler` from `@copilotkit/runtime/v2` directly when you need the `onRequest` gate.",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "When to use this",
+          "truncated": true
+        },
+        {
+          "startLine": 156,
+          "lines": [
+            {
+              "op": "context",
+              "text": "</Tab>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Tabs>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "</WhenFrameworkHas>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "<WhenFrameworkHas flag=\"auth_pattern\" equals=\"ag2-context-variables\">",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "## Frontend",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "Pass your token via the `properties` prop. CopilotKit forwards it to AG2's `/chat` endpoint as a request header.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "```tsx title=\"frontend/src/app/page.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "import { CopilotKit } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "<CopilotKit",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  runtimeUrl=\"/api/copilotkit\"",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  properties={{",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    authorization: userToken,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  }}",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": ">",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  <YourApp />",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "</CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "## Backend",
+              "kind": "heading"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "The backend has two responsibilities: validate the token before the agent dispatches, and thread the resolved user identity into AG2's `ContextVariables` so tools can read it later.",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "Start by validating the token on AG2's `/chat` endpoint. The `Authorization` header arrives as a normal FastAPI `Header(...)` parameter:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Tool gating",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "```python title=\"backend/server.py\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "from fastapi import FastAPI, Header, HTTPException",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "from fastapi.responses import StreamingResponse",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "from autogen import ConversableAgent, LLMConfig",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "from autogen.ag_ui import AGUIStream, RunAgentInput",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "The most common reason to wire auth is so individual tools can decline to run. Read the resolved user inside the tool's handler and bail if the role doesn't match:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "agent = ConversableAgent(",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    name=\"assistant\",",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    system_message=\"You are a helpful assistant.\",",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    llm_config=LLMConfig({\"model\": \"gpt-5.4-mini\"}),",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": ")",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```python",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "def delete_record(record_id: str, *, user: User):",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    if \"admin\" not in user.permissions:",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        raise PermissionError(\"admin role required\")",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    # do the delete",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "stream = AGUIStream(agent)",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "app = FastAPI()",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "This composes with [Human in the loop](/human-in-the-loop): gate on auth first, surface a confirmation card next, execute last.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "def validate_your_token(token: str) -> dict:",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    if token != \"valid-token\":",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "        raise HTTPException(status_code=401, detail=\"Unauthorized\")",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    return {\"user_id\": \"user_123\", \"role\": \"member\"}",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "## Thread authorization",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Backend",
+          "truncated": true
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/backend/agent-runner",
+      "url": "https://docs.copilotkit.ai/backend/agent-runner.md",
+      "routes": [
+        "/backend/agent-runner"
+      ],
+      "title": "AgentRunner and persistence",
+      "sha256": "f2086e311d99a46784c6c90ef7ae469954c459414a43b7adfc3e96495b709652",
+      "bytes": 12240,
+      "lines": 235,
+      "previousSha256": "c55a63904ef58ecdde0648ac480832b991dba570ece9c71ccbd5eff646cb2422",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 53,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Choosing a runner",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "```ts title=\"app/api/copilotkit/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "```ts title=\"app/api/copilotkit/[[...slug]]/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import { CopilotRuntime, BuiltInAgent, InMemoryAgentRunner } from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "const runtime = new CopilotRuntime({",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Choosing a runner",
+          "language": "ts"
+        },
+        {
+          "startLine": 76,
+          "lines": [
+            {
+              "op": "context",
+              "text": "history instead of growing until the Node.js heap is exhausted. Pass limits to",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "the constructor when the defaults don't match your workload:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "```ts title=\"app/api/copilotkit/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "```ts title=\"app/api/copilotkit/[[...slug]]/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import { CopilotRuntime, BuiltInAgent, InMemoryAgentRunner } from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "const runtime = new CopilotRuntime({",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Bounding in-memory history",
+          "language": "ts"
+        },
+        {
+          "startLine": 155,
+          "lines": [
+            {
+              "op": "context",
+              "text": "SQLite file so history survives restarts on a single instance — install its",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "`better-sqlite3` peer dependency and give it a real, non-`:memory:` `dbPath`:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "```ts title=\"app/api/copilotkit/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "```ts title=\"app/api/copilotkit/[[...slug]]/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import { CopilotRuntime, BuiltInAgent } from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "import { SqliteAgentRunner } from \"@copilotkit/sqlite-runner\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Bounding in-memory history",
+          "language": "ts"
+        }
+      ]
+    },
+    {
+      "docPath": "/backend/copilot-runtime",
+      "url": "https://docs.copilotkit.ai/backend/copilot-runtime.md",
+      "routes": [
+        "/backend/copilot-runtime"
+      ],
+      "title": "Copilot Runtime",
+      "sha256": "dae097002af4b3841db01fb2d7e11ffaf29335d9b7896a8c81de37951c73c376",
+      "bytes": 13403,
+      "lines": 316,
+      "previousSha256": "4835b79f903b431bddea33adb7ea1e0234608418ab3170744d562f246c0f1250",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 8,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The runtime is a lightweight server endpoint that you add to your backend. Here's a minimal example using Next.js:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "```ts title=\"app/api/copilotkit/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "```ts title=\"app/api/copilotkit/[[...slug]]/route.ts\" doctest=\"component\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  CopilotRuntime,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  ExperimentalEmptyAdapter,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  copilotRuntimeNextJSAppRouterEndpoint,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "} from \"@copilotkit/runtime\";",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "import { NextRequest } from \"next/server\";",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "const serviceAdapter = new ExperimentalEmptyAdapter();",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  createCopilotRuntimeHandler,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  InMemoryAgentRunner,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "} from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "const runtime = new CopilotRuntime({",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  agents: {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "    // your agents go here",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  },",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  runner: new InMemoryAgentRunner(),",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "export const POST = async (req: NextRequest) => {",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  const { handleRequest } = copilotRuntimeNextJSAppRouterEndpoint({",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    runtime,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    serviceAdapter,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    endpoint: \"/api/copilotkit\",",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  });",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "const handler = createCopilotRuntimeHandler({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  runtime,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  basePath: \"/api/copilotkit\",",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  return handleRequest(req);",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "};",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "export const GET = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "export const POST = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Then point your frontend at the endpoint:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Setting up the runtime",
+          "language": "ts"
+        },
+        {
+          "startLine": 37,
+          "lines": [
+            {
+              "op": "context",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import { CopilotKit } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "<CopilotKit runtimeUrl=\"/api/copilotkit\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "<CopilotKit runtimeUrl=\"/api/copilotkit\" useSingleEndpoint={false}>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  <YourApp />",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "</CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            }
+          ],
+          "severity": "high",
+          "heading": "Setting up the runtime",
+          "language": "tsx"
+        },
+        {
+          "startLine": 60,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  Both styles work in v1.50. For new projects, use the v2 handlers. See [Deploy to any runtime](/runtime-server-adapter).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Switching to a v2 handler also switches the transport\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  The legacy factories are single-route; the v2 handlers are multi-route by",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  default. The `<CopilotKit>` above sets no transport, so it detects the switch",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  on its own — but if you have pinned `useSingleEndpoint={true}` anywhere, drop",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  it or flip it to `{false}` when you move to a v2 handler. See",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  [Provider and handler pairs](/backend/runtime-endpoints#provider-and-handler-pairs).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Agents",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The runtime supports multiple agent types. `BuiltInAgent` is the primary agent class:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Setting up the runtime"
+        },
+        {
+          "startLine": 81,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "If you register an agent under the name `\"default\"`, CopilotKit's prebuilt UI components will use it automatically without any additional configuration on the frontend. This is useful when you have one primary agent and don't want to specify an `agentId` everywhere.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "```ts title=\"app/api/copilotkit/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "```ts title=\"app/api/copilotkit/[[...slug]]/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import { BuiltInAgent } from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "const runtime = new CopilotRuntime({",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "The default agent",
+          "language": "ts"
+        },
+        {
+          "startLine": 112,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "[Threads](/threads), the [inspector](/inspector), and other Enterprise Intelligence Platform capabilities are provided through the runtime. These give you conversation persistence and debugging without extra setup.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The examples below take `intelligence` and `identifyUser` as given. `intelligence` is a `CopilotKitIntelligence` instance — see [Connect your runtime to Intelligence](/premium/connect-your-runtime) for the constructor and where the project API key comes from.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "#### Assign Threads to Learning Containers",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Create a Learning Container in your Intelligence Project, then pass its stable",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "ID to the Runtime:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```ts title=\"runtime.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "const runtime = new CopilotRuntime({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  agents: { default: myAgent },",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  intelligence,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  identifyUser,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  ɵlearning: {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    containerId: \"support-quality\",",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  },",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Use a callback when the Container depends on the run. The same callback handles",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "web and Channel runs:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```ts title=\"runtime.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "const runtime = new CopilotRuntime({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  agents: { default: myAgent },",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  intelligence,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  identifyUser,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  channels: [supportChannel],",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  ɵlearning: {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    containerId: async ({ surface, agentId, userId, threadId }) => {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      return chooseLearningContainer({ surface, agentId, userId, threadId });",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    },",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  },",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The callback runs once per agent run. Return a 1–64 character stable ID made",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "from lowercase letters, numbers, and single hyphens. Return `null` to leave the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Thread unassigned. A Thread can receive its first assignment when it is created",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "or locked, but it cannot move to another Learning Container later.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The Runtime sends only the Container ID with the normal Thread create and lock",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "calls. It does not upload transcripts. The Intelligence AgentRunner's persisted",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "AG-UI events remain the source for Learning.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Built-in middleware",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The runtime exposes two first-class middleware options you can enable directly on `CopilotRuntime` without calling `.use()` on each agent manually.",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Enterprise Intelligence Platform"
+        },
+        {
+          "startLine": 185,
+          "lines": [
+            {
+              "op": "context",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import { CopilotKit } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "<CopilotKit runtimeUrl=\"/api/copilotkit\" a2ui={{ theme: myCustomTheme }}>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "<CopilotKit runtimeUrl=\"/api/copilotkit\" a2ui={{ theme: myCustomTheme }} useSingleEndpoint={false}>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  {children}",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "</CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            }
+          ],
+          "severity": "high",
+          "heading": "A2UI",
+          "language": "tsx"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/backend/custom-agent",
+      "url": "https://docs.copilotkit.ai/backend/custom-agent.md",
+      "routes": [
+        "/backend/custom-agent"
+      ],
+      "title": "Use any model router",
+      "sha256": "1bff23fba11410d7c89d63d6dfa2d2f63ff343580917cb98d690395f6b51408d",
+      "bytes": 16052,
+      "lines": 533,
+      "previousSha256": "0d3f2c10f80d9c38076e793d73d9d79313f45c944fefeece5793d454ef539f00",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 30,
+          "lines": [
+            {
+              "op": "context",
+              "text": "```typescript title=\"src/copilotkit.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  CopilotRuntime,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  createCopilotEndpoint,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  createCopilotRuntimeHandler,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  InMemoryAgentRunner,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  BuiltInAgent,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  convertMessagesToVercelAISDKMessages,",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Quick Start",
+          "language": "typescript"
+        },
+        {
+          "startLine": 64,
+          "lines": [
+            {
+              "op": "context",
+              "text": "```typescript title=\"src/copilotkit.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  CopilotRuntime,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  createCopilotEndpoint,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  createCopilotRuntimeHandler,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  InMemoryAgentRunner,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  BuiltInAgent,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  convertInputToTanStackAI,",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Quick Start",
+          "language": "typescript"
+        },
+        {
+          "startLine": 101,
+          "lines": [
+            {
+              "op": "context",
+              "text": "```typescript title=\"src/copilotkit.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  CopilotRuntime,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  createCopilotEndpoint,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  createCopilotRuntimeHandler,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  InMemoryAgentRunner,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  BuiltInAgent,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "} from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Quick Start",
+          "language": "typescript"
+        },
+        {
+          "startLine": 311,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  type: \"aisdk\",",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  factory: ({ input, abortSignal }) =>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "    streamText({",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "      model: anthropic(\"claude-sonnet-4\", {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      model: anthropic(\"claude-sonnet-4-6\", {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        thinking: { type: \"enabled\", budgetTokens: 10000 },",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "      }),",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "      messages: convertMessagesToVercelAISDKMessages(input.messages),",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "With Reasoning (Thinking Models)",
+          "language": "typescript"
+        },
+        {
+          "startLine": 337,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  factory: ({ input, abortController }) => {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "    const { messages, systemPrompts } = convertInputToTanStackAI(input);",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "    return chat({",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "      adapter: anthropicText(\"claude-sonnet-4\"),",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      adapter: anthropicText(\"claude-sonnet-4-6\"),",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "      messages,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "      systemPrompts,",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "      modelOptions: { thinking: { type: \"enabled\", budgetTokens: 10000 } },",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "With Reasoning (Thinking Models)",
+          "language": "typescript"
+        },
+        {
+          "startLine": 474,
+          "lines": [
+            {
+              "op": "context",
+              "text": "    const { messages, systemPrompts } = convertInputToTanStackAI(input);",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "    const adapter =",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "      props.model === \"anthropic/claude-sonnet-4\"",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "        ? anthropicText(\"claude-sonnet-4\")",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      props.model === \"anthropic/claude-sonnet-4-6\"",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        ? anthropicText(\"claude-sonnet-4-6\")",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        : openaiText((props.model as string) ?? \"gpt-4o\");",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "    const modelOptions: Record<string, unknown> = {};",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "With forwardedProps",
+          "language": "typescript"
+        },
+        {
+          "startLine": 499,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```tsx title=\"app/page.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "<CopilotKit properties={{ model: \"anthropic/claude-sonnet-4\", temperature: 0.3 }}>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "<CopilotKit",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  properties={{ model: \"anthropic/claude-sonnet-4-6\", temperature: 0.3 }}",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  useSingleEndpoint={false}",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": ">",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  <CopilotChat />",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "</CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"info\" title=\"About the explicit useSingleEndpoint\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  The route above serves multi-route, the default. `<CopilotKitProvider>`",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  negotiates the transport when the prop is omitted, but every released",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `<CopilotKit>` still pins it to `true` internally — which selects the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  single-route transport and 404s against a multi-route route. Keep the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `{false}`. See",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  [Provider and handler pairs](/backend/runtime-endpoints#provider-and-handler-pairs).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "With forwardedProps",
+          "language": "tsx"
+        }
+      ]
+    },
+    {
+      "docPath": "/backend/runtime-endpoints",
+      "url": "https://docs.copilotkit.ai/backend/runtime-endpoints.md",
+      "routes": [
+        "/backend/runtime-endpoints"
+      ],
+      "title": "Runtime HTTP endpoints",
+      "sha256": "4d1b3e806acfbf5a2bc1874e559134a3361952ed7c60b6a283621634dc9256bd",
+      "bytes": 20326,
+      "lines": 487,
+      "previousSha256": "721a1e8c43c01bf0314e31960b0be472926985a83f75aa5e742a6cece1732d07",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 11,
+          "lines": [
+            {
+              "op": "context",
+              "text": "a connection failure with `curl`, use this page to confirm what the runtime",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "exposes.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Provider and handler pairs",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The browser provider and the Runtime handler have to agree on the **transport**.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "CopilotKit ships more than one name for each half, and they are not",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "interchangeable: each provider setting requires a matching handler mode.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Different pages and older apps show different pairs, so this table is the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "mapping:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Provider | `useSingleEndpoint` | Transport | Needs handler | Route file |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| --- | --- | --- | --- | --- |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| `<CopilotKitProvider>` | omitted | `auto` — detected from `/info` | either | matches the handler |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| `<CopilotKit>` | omitted | `single` in released versions — see below | single-route | `route.ts`, `POST` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| `<CopilotKit>` or `<CopilotKitProvider>` | `{true}` | `single` | single-route | `route.ts`, `POST` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| `<CopilotKit>` or `<CopilotKitProvider>` | `{false}` | `rest` | multi-route | `[[...slug]]/route.ts`, 4 verbs |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`<CopilotKit>` is a backward-compatible wrapper that renders",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`<CopilotKitProvider>` internally. Both are exported from",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`@copilotkit/react-core/v2`, but they do not treat an omitted",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`useSingleEndpoint` the same way, and that difference is what decides whether",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "your app connects:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "- On `<CopilotKitProvider>`, omitting the prop gives `auto`: the client probes",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `GET /info` and matches whichever mode your Runtime serves.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "- On `<CopilotKit>`, every released version still pins the flag to `true`",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  internally, so omitting it selects the **single-route** transport regardless",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  of what your Runtime serves. Against a multi-route handler that 404s.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "**So: with `<CopilotKit>` and a multi-route handler, pass",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`useSingleEndpoint={false}` explicitly.** The pin is removed on `main` and will",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "ship in a future release, at which point the prop stays correct but stops being",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "required — passing it is the forward-compatible choice either way.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Pinning the wrong mode 404s silently\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  Passing `useSingleEndpoint={true}` to a multi-route Runtime sends an envelope",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  that matches no route, so the Runtime 404s while `GET /info` still returns 200",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  and the app looks connected. The same thing happens when you *omit* the prop",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  on `<CopilotKit>` in a released version, because that is what the pin above",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  does — the Runtime's error body names the fix in both cases.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Both ship from the same package entry point, so moving between them is an import",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "change, not a migration.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "### Which handlers serve which mode",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Mode | Handlers |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| --- | --- |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Multi-route (default) | `createCopilotRuntimeHandler`, `createCopilotHonoHandler`, `createCopilotExpressHandler`, `createCopilotNodeHandler`, `createCopilotNodeListener` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Single-route | Any of the above with `mode: \"single-route\"` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Single-route only, no option | `copilotRuntimeNextJSAppRouterEndpoint`, `copilotRuntimeNextJSPagesRouterEndpoint`, `copilotRuntimeNodeHttpEndpoint`, `copilotRuntimeNodeExpressEndpoint`, `copilotRuntimeNestEndpoint` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Provider and handler pairs",
+          "truncated": true
+        },
+        {
+          "startLine": 244,
+          "lines": [
+            {
+              "op": "context",
+              "text": "</CopilotKitProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "If you still use the v1 `<CopilotKit>` wrapper from `@copilotkit/react-core`,",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "set `useSingleEndpoint={false}`. Omitting that prop keeps the v1 wrapper's",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "single-route default.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The `<CopilotKit>` wrapper behaves the same way — omitting the prop lets it",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "detect the multi-route Runtime. Passing `useSingleEndpoint={false}` is also",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "correct here; it just pins what detection would have found anyway.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Use the multi-route Runtime handler"
+        },
+        {
+          "startLine": 253,
+          "lines": [
+            {
+              "op": "context",
+              "text": "</Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "### Construct the Intelligence client",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`intelligence` is a `CopilotKitIntelligence` instance. Build it from your",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "project's Intelligence API key:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```ts",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "import { CopilotKitIntelligence } from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "const intelligence = new CopilotKitIntelligence({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  apiKey: process.env.INTELLIGENCE_API_KEY!,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`apiKey` is the only required option. `copilotkit project select` writes this",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "key into your project's `.env` as `INTELLIGENCE_API_KEY`, and this is what",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "consumes it.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Keep the key server-side. It is a project API key, so it is a different",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "credential from the browser-visible `NEXT_PUBLIC_COPILOTKIT_LICENSE_KEY` used by",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the [Inspector](/inspector) — do not substitute one for the other.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`apiUrl` and `wsUrl` default to CopilotKit's managed platform. The API and",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "realtime planes are deployed to **different hosts**, so one cannot be derived",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "from the other by swapping the scheme. Override them only for a self-hosted or",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "non-production deployment, and override **both together** — setting one alone",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "points the two planes at different deployments, which logs a warning:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```ts",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "const intelligence = new CopilotKitIntelligence({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  apiKey: process.env.INTELLIGENCE_API_KEY!,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  apiUrl: process.env.INTELLIGENCE_API_URL,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  wsUrl: process.env.INTELLIGENCE_GATEWAY_WS_URL,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "</Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "### Identify the signed-in application user",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "An Intelligence-backed web Runtime exposes Threads only when it can scope them",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Construct the Intelligence client"
+        },
+        {
+          "startLine": 396,
+          "lines": [
+            {
+              "op": "context",
+              "text": "Its response and failure rules match `GET {basePath}/inspector-metadata`.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "On the frontend, opt into the matching transport with the `useSingleEndpoint`",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "prop:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The frontend detects this mode on its own, so no prop is required. To pin it",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "explicitly, pass `useSingleEndpoint`:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import { CopilotKit } from '@copilotkit/react-core/v2';",
+              "kind": "code"
+            }
+          ],
+          "severity": "low",
+          "heading": "Single-route mode"
+        },
+        {
+          "startLine": 410,
+          "lines": [
+            {
+              "op": "context",
+              "text": "<Callout type=\"warn\">",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The frontend transport must match the runtime mode. If the runtime is in",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "single-route mode but the frontend is making multi-route requests (or vice",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "versa), every call 404s. Set `useSingleEndpoint` on `<CopilotKit>` whenever the",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "runtime uses `mode: \"single-route\"`.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "versa), every call 404s. Omitting the prop avoids that by construction, since",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the client then probes for the mode the runtime actually serves — so pin",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`useSingleEndpoint` only when you want to skip that probe.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Single-route mode"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/model-selection",
+      "url": "https://docs.copilotkit.ai/model-selection.md",
+      "routes": [
+        "/model-selection"
+      ],
+      "title": "Model Selection",
+      "sha256": "fecde3bf25aeae568036d1ce2912b9ecf8860f83088395ba201c243a4de0fbce",
+      "bytes": 6256,
+      "lines": 200,
+      "previousSha256": "2f4c1ffc0d17c15de451b6418117ef7cba359dbd84197da04267568e359a2744",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 3,
+          "lines": [
+            {
+              "op": "context",
+              "text": "> Choose and configure models for your Built-in Agent.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The Built-in Agent uses the [Vercel AI SDK](https://sdk.vercel.ai), so you can use",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "models from OpenAI, Anthropic, and Google, or pass any custom AI SDK model.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "built-in model strings or pass any custom AI SDK model.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Supported Models",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Model Selection"
+        },
+        {
+          "startLine": 11,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "### OpenAI",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Model | Specifier |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "|-------|-----------|",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| GPT-5 | `openai:gpt-5` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| GPT-5 Mini | `openai:gpt-5-mini` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| GPT-4.1 | `openai:gpt-4.1` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Model        | Specifier             |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| ------------ | --------------------- |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| GPT-5        | `openai:gpt-5`        |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| GPT-5 Mini   | `openai:gpt-5-mini`   |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| GPT-4.1      | `openai:gpt-4.1`      |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| GPT-4.1 Mini | `openai:gpt-4.1-mini` |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| GPT-4.1 Nano | `openai:gpt-4.1-nano` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| GPT-4o | `openai:gpt-4o` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| GPT-4o Mini | `openai:gpt-4o-mini` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| o3 | `openai:o3` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| o3-mini | `openai:o3-mini` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| o4-mini | `openai:o4-mini` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| GPT-4o       | `openai:gpt-4o`       |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| GPT-4o Mini  | `openai:gpt-4o-mini`  |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| o3           | `openai:o3`           |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| o3-mini      | `openai:o3-mini`      |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| o4-mini      | `openai:o4-mini`      |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```typescript",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "const agent = new BuiltInAgent({",
+              "kind": "code"
+            }
+          ],
+          "severity": "low",
+          "heading": "OpenAI"
+        },
+        {
+          "startLine": 32,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "### Anthropic",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Model | Specifier |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "|-------|-----------|",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Model             | Specifier                     |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| ----------------- | ----------------------------- |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Claude Opus 4.8   | `anthropic:claude-opus-4-8`   |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Claude Sonnet 4.6 | `anthropic:claude-sonnet-4-6` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Claude Haiku 4.5  | `anthropic:claude-haiku-4-5`  |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| Claude Sonnet 4.5 | `anthropic:claude-sonnet-4-5` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Claude Sonnet 4 | `anthropic:claude-sonnet-4` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Claude 3.7 Sonnet | `anthropic:claude-3-7-sonnet` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Claude Opus 4.1 | `anthropic:claude-opus-4-1` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Claude Opus 4 | `anthropic:claude-opus-4` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Claude 3.5 Haiku | `anthropic:claude-3-5-haiku` |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```typescript",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "const agent = new BuiltInAgent({",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  model: \"anthropic:claude-sonnet-4-5\",",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  model: \"anthropic:claude-sonnet-4-6\",",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "### Google",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Model | Specifier |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "|-------|-----------|",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Gemini 2.5 Pro | `google:gemini-2.5-pro` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Gemini 2.5 Flash | `google:gemini-2.5-flash` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Model                 | Specifier                      |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| --------------------- | ------------------------------ |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Gemini 2.5 Pro        | `google:gemini-2.5-pro`        |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Gemini 2.5 Flash      | `google:gemini-2.5-flash`      |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| Gemini 2.5 Flash Lite | `google:gemini-2.5-flash-lite` |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```typescript",
+              "kind": "fence-open"
+            }
+          ],
+          "severity": "high",
+          "heading": "Anthropic"
+        },
+        {
+          "startLine": 59,
+          "lines": [
+            {
+              "op": "context",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "### MiniMax",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Model        | Specifier              |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| ------------ | ---------------------- |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| MiniMax M3   | `minimax:MiniMax-M3`   |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| MiniMax M2.7 | `minimax:MiniMax-M2.7` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```typescript",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "const agent = new BuiltInAgent({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  model: \"minimax:MiniMax-M3\",",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Environment Variables",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Set the API key for your chosen provider:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "MiniMax"
+        },
+        {
+          "startLine": 85,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "# Google",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "GOOGLE_API_KEY=...",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "# MiniMax",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "MINIMAX_API_KEY=...",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "# Optional: use the China endpoint",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "MINIMAX_BASE_URL=https://api.minimaxi.com/v1",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Alternatively, pass the API key directly in your configuration:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Environment Variables",
+          "language": "bash"
+        },
+        {
+          "startLine": 110,
+          "lines": [
+            {
+              "op": "context",
+              "text": "import { BuiltInAgent } from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "import { createOpenAI } from \"@ai-sdk/openai\"; // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "const customProvider = createOpenAI({ // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "const customProvider = createOpenAI({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  apiKey: process.env.MY_API_KEY, // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  baseURL: \"https://my-proxy.example.com/v1\", // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "}); // [!code highlight]",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Custom Models (AI SDK)",
+          "language": "typescript"
+        },
+        {
+          "startLine": 150,
+          "lines": [
+            {
+              "op": "context",
+              "text": "import { createOpenAI } from \"@ai-sdk/openai\"; // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "// OpenRouter: one key, hundreds of models behind an OpenAI-compatible API",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "const openrouter = createOpenAI({ // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "const openrouter = createOpenAI({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  apiKey: process.env.OPENROUTER_API_KEY, // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  baseURL: \"https://openrouter.ai/api/v1\", // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "}); // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "const agent = new BuiltInAgent({",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  model: openrouter(\"anthropic/claude-sonnet-4-5\"), // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  model: openrouter(\"anthropic/claude-sonnet-4-6\"), // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "OpenRouter, proxies, and bring-your-own LLM",
+          "language": "typescript"
+        },
+        {
+          "startLine": 170,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  switching the model at request time. The model is configured **on the agent**,",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  either as a `\"provider:model\"` string or an AI SDK `LanguageModel` instance:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  ```typescript",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "  new BuiltInAgent({ model: \"openai:gpt-4.1\" });        // built-in string",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  new BuiltInAgent({ model: openrouter(\"...\") });        // any LanguageModel",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "  ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "```typescript",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "new BuiltInAgent({ model: \"openai:gpt-4.1\" }); // built-in string",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "new BuiltInAgent({ model: openrouter(\"...\") }); // any LanguageModel",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  To switch models per user, request, or feature flag, construct the agent with",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  the desired `model` on your own backend. For full control over the runtime you",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  can also use a [Custom Agent](/backend/custom-agent).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "To switch models per user, request, or feature flag, construct the agent with",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the desired `model` on your own backend. For full control over the runtime you",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "can also use a [Custom Agent](/backend/custom-agent).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## How it works",
+              "kind": "heading"
+            }
+          ],
+          "severity": "high",
+          "heading": "OpenRouter, proxies, and bring-your-own LLM",
+          "language": "typescript"
+        },
+        {
+          "startLine": 185,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The Built-in Agent resolves model strings to AI SDK provider instances:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Model string | AI SDK provider | Resolved call |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "|---|---|---|",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| `\"openai:gpt-4.1\"` | `@ai-sdk/openai` | `openai(\"gpt-4.1\")` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| `\"anthropic:claude-sonnet-4-5\"` | `@ai-sdk/anthropic` | `anthropic(\"claude-sonnet-4-5\")` |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| `\"google:gemini-2.5-pro\"` | `@ai-sdk/google` | `google(\"gemini-2.5-pro\")` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Model string                    | AI SDK provider     | Resolved call                    |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| ------------------------------- | ------------------- | -------------------------------- |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| `\"openai:gpt-4.1\"`              | `@ai-sdk/openai`    | `openai(\"gpt-4.1\")`              |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| `\"anthropic:claude-sonnet-4-6\"` | `@ai-sdk/anthropic` | `anthropic(\"claude-sonnet-4-6\")` |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| `\"google:gemini-2.5-pro\"`       | `@ai-sdk/google`    | `google(\"gemini-2.5-pro\")`       |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Both `\"provider:model\"` and `\"provider/model\"` separators are supported and work identically.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "How it works"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/quickstart",
+      "url": "https://docs.copilotkit.ai/quickstart.md",
+      "routes": [
+        "/",
+        "/quickstart",
+        "/doc-sync"
+      ],
+      "title": "Introduction",
+      "sha256": "310f7b1f9baab6538a7c4f49f4173e466234b314916184af73a26135f5e3c9e3",
+      "bytes": 8717,
+      "lines": 278,
+      "previousSha256": "f199bd02b7ba8ee4a66e4e0edced4dac3152b4e1b57c53267e1d2de15dc23a87",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 47,
+          "lines": [
+            {
+              "op": "context",
+              "text": "        ### Install CopilotKit packages",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ```npm",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "        npm install @copilotkit/react-core @copilotkit/react-ui @copilotkit/runtime",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        npm install @copilotkit/react-core @copilotkit/runtime",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        The components used below (`CopilotKit`, `CopilotSidebar`) and the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        stylesheet all come from `@copilotkit/react-core/v2`, so",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        `@copilotkit/react-ui` is not needed for this setup.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "    </Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "    <Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ### Configure your environment",
+              "kind": "heading"
+            }
+          ],
+          "severity": "high",
+          "heading": "Install CopilotKit packages",
+          "language": "npm"
+        },
+        {
+          "startLine": 72,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        Create an API route with the `BuiltInAgent` and `CopilotRuntime`:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "        ```ts title=\"app/api/copilotkit/route.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "        <Callout type=\"warn\" title=\"Already have an agent? Do not use BuiltInAgent\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          `BuiltInAgent` is CopilotKit's *own* agent — it calls the model",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          directly. Registering it as `default` means chat talks to it, not to",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          any agent you already wrote. It replaces your agent rather than",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          connecting to it.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          If you already have a LangGraph, CrewAI, Mastra, ADK, Pydantic AI or",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          other agent, take the frontend steps from this page but get the runtime",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          wiring from **your framework's** quickstart, which registers *your*",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          agent instead — for example",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          [LangGraph (Python)](/langgraph-python/quickstart). Pick yours from",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          [the docs landing](/).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        </Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        ```ts title=\"app/api/copilotkit/[[...slug]]/route.ts\" doctest=\"component\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "        import {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          CopilotRuntime,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "          copilotRuntimeNextJSAppRouterEndpoint,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "        } from \"@copilotkit/runtime\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          createCopilotRuntimeHandler,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          InMemoryAgentRunner,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        } from \"@copilotkit/runtime/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        import { BuiltInAgent } from \"@copilotkit/runtime/v2\"; // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "        import { NextRequest } from \"next/server\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        const builtInAgent = new BuiltInAgent({ // [!code highlight:3]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          model: \"openai:gpt-5.4-mini\",",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Setup Copilot Runtime",
+          "language": "ts"
+        },
+        {
+          "startLine": 99,
+          "lines": [
+            {
+              "op": "context",
+              "text": "        });",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        const runtime = new CopilotRuntime({",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "          agents: { default: builtInAgent }, // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          agents: { default: builtInAgent }, // [!code highlight],",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          runner: new InMemoryAgentRunner(),",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        });",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "        export const POST = async (req: NextRequest) => {",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "          const { handleRequest } = copilotRuntimeNextJSAppRouterEndpoint({",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "            runtime,",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "            endpoint: \"/api/copilotkit\",",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "          });",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        const handler = createCopilotRuntimeHandler({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          runtime,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          basePath: \"/api/copilotkit\",",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        });",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "          return handleRequest(req);",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "        };",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        export const GET = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        export const POST = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "    </Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "    <Step>",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Setup Copilot Runtime",
+          "language": "ts"
+        },
+        {
+          "startLine": 117,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        Wrap your application with the CopilotKit provider:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        <Callout type=\"info\" title=\"Which provider goes with which handler?\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          `<CopilotKit>` here is the backward-compatible wrapper, and every released",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          version pins it to the single-route transport — which is why it needs the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          explicit `useSingleEndpoint={false}` below to reach the multi-route",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          `createCopilotRuntimeHandler` route above. `<CopilotKitProvider>` is the v2",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          provider from the same package and detects the transport from `/info` on",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          its own. They are not aliases — see",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          [Provider and handler pairs](/backend/runtime-endpoints#provider-and-handler-pairs).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        </Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ```tsx title=\"app/layout.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "        import { CopilotKit } from \"@copilotkit/react-core/v2\"; // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        import \"@copilotkit/react-core/v2/styles.css\"; // [!code highlight]",
+              "kind": "code"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Configure CopilotKit Provider"
+        },
+        {
+          "startLine": 139,
+          "lines": [
+            {
+              "op": "context",
+              "text": "            <html lang=\"en\">",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "              <body>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                {/* [!code highlight:3] */}",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "                <CopilotKit runtimeUrl=\"/api/copilotkit\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                <CopilotKit runtimeUrl=\"/api/copilotkit\" useSingleEndpoint={false}>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                  {children}",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                </CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "              </body>",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Configure CopilotKit Provider",
+          "language": "tsx"
+        },
+        {
+          "startLine": 229,
+          "lines": [
+            {
+              "op": "context",
+              "text": "        </Accordions>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "    </Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "    <Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        ### Open Inspector and confirm setup",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "On localhost, click the Inspector button in the corner of the app.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "1. Open **Agents**, then **Agent**. Your agent is listed.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "2. Send a chat message. Open **Agents**, then **AG-UI Events**. Events are moving.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "3. Open **Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "More detail: [Inspector](/inspector).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "    </Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Steps>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## What's next?",
+              "kind": "heading"
+            }
+          ],
+          "severity": "medium",
+          "heading": "🎉 Start chatting!"
+        }
+      ]
+    },
+    {
+      "docPath": "/inspector",
+      "url": "https://docs.copilotkit.ai/inspector.md",
+      "routes": [
+        "/inspector"
+      ],
+      "title": "Inspector",
+      "sha256": "0c3fba2bc17eb6db838fe56da5b74bcaa55ff90072f33a126ab2efa56afecc43",
+      "bytes": 5952,
+      "lines": 127,
+      "previousSha256": "6a3455d6ded7d51bc22e24cd0f0feec86bc0dced9391a9acfc6411c6333b4cf6",
+      "outcome": "changed",
+      "severity": "low",
+      "hunks": [
+        {
+          "startLine": 15,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## What it shows",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "The CopilotKit Inspector is a built-in debugging tool that overlays on your app, giving you full visibility into what's happening between your frontend and your agents in real time.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The CopilotKit Inspector is a built-in debugging tool that overlays on your app.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The first open lands on **Home**. Later opens return to the last pane you used.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| Feature | Description |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| --- | --- |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| **Home** | Project, runtime, services, and CopilotKit news. |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| **Threads** | Inspect real Threads and their messages, AG-UI events, and state. |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| **Memory** | Inspect long-term memory when Intelligence exposes it. |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| **AG-UI Events** | View the raw AG-UI event stream between your frontend and agent in real time. |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| **Available Agents** | See which agents are connected and available to your app. |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| **Agent State** | Inspect your agent's current state as it updates. |",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "What it shows"
+        },
+        {
+          "startLine": 32,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Navigation and Threads",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "The primary navigation groups the Inspector into **Threads**, **Agents**, and",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "**Learning**. Threads is the default. Open a real Thread to inspect its",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The sidebar has three groups: **Home**, **Workbench** (Threads, Memory), and",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "**Inspect** (Agent, AG-UI Events, Frontend Tools, Context). Capabilities appears",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "only when an A2UI catalog is present. **Talk to an Engineer** stays in the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "sidebar footer.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "When Intelligence is connected, Home shows a small **Intelligence connected**",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "chip on the right of **What's going on**. Open a real Thread to inspect its",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "**Messages**, **AG-UI Events**, and **State**. Metadata updates do not change the",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "selected Thread.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Navigation and Threads"
+        },
+        {
+          "startLine": 117,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Set `enableInspector` to `true` to show it on another host, including in a",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "production build. CopilotKit always uses an explicit `true` or `false` value.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`NEXT_PUBLIC_COPILOTKIT_LICENSE_KEY` is a browser-visible publishable key and is",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "a **different credential** from the server-side `INTELLIGENCE_API_KEY` that",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`copilotkit project select` writes into your `.env`. The server-side key is",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "consumed by the `CopilotKitIntelligence` client described in",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "[Runtime endpoints](/backend/runtime-endpoints). Do not substitute one for the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "other, and never expose the server-side key to the browser.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Showing or hiding the Inspector"
+        }
+      ]
+    },
+    {
+      "docPath": "/advanced-configuration",
+      "url": "https://docs.copilotkit.ai/advanced-configuration.md",
+      "routes": [
+        "/advanced-configuration"
+      ],
+      "title": "Advanced Configuration",
+      "sha256": "507d657cb12446b56e8a2a384d39aae8c260d1ff18d91e93141da13720c4458d",
+      "bytes": 5738,
+      "lines": 149,
+      "previousSha256": "507d657cb12446b56e8a2a384d39aae8c260d1ff18d91e93141da13720c4458d",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/agent-app-context",
+      "url": "https://docs.copilotkit.ai/agent-app-context.md",
+      "routes": [
+        "/agent-app-context"
+      ],
+      "title": "Agent Context",
+      "sha256": "fc26104b4dcc5e2fb54631b2fb0f605e453ddc4ea06608f4e16c6a73b61d7fb9",
+      "bytes": 3324,
+      "lines": 117,
+      "previousSha256": "fc26104b4dcc5e2fb54631b2fb0f605e453ddc4ea06608f4e16c6a73b61d7fb9",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/backend/ag-ui",
+      "url": "https://docs.copilotkit.ai/backend/ag-ui.md",
+      "routes": [
+        "/backend/ag-ui"
+      ],
+      "title": "Connect AG-UI agents",
+      "sha256": "1a8f74523a2df1df59f1327d5538e92fd56ba9da1c3d8c43badcaa0a935b2d6d",
+      "bytes": 3927,
+      "lines": 125,
+      "previousSha256": "1a8f74523a2df1df59f1327d5538e92fd56ba9da1c3d8c43badcaa0a935b2d6d",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/custom-look-and-feel/headless-ui",
+      "url": "https://docs.copilotkit.ai/custom-look-and-feel/headless-ui.md",
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "title": "Headless UI",
+      "sha256": "16e83023e7c73841f0ac77450c02287be3bdd31b2be81d670dcb601f2e52ada5",
+      "bytes": 4507,
+      "lines": 167,
+      "previousSha256": "16e83023e7c73841f0ac77450c02287be3bdd31b2be81d670dcb601f2e52ada5",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/custom-look-and-feel/slots",
+      "url": "https://docs.copilotkit.ai/custom-look-and-feel/slots.md",
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "title": "Slots",
+      "sha256": "f52f4d479b8620f2ee18f9f51c0b9edffe243ac243f30135befd9dd7991e73c0",
+      "bytes": 10416,
+      "lines": 315,
+      "previousSha256": "f52f4d479b8620f2ee18f9f51c0b9edffe243ac243f30135befd9dd7991e73c0",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/frontend-tools",
+      "url": "https://docs.copilotkit.ai/frontend-tools.md",
+      "routes": [
+        "/frontend-tools"
+      ],
+      "title": "Frontend Tools",
+      "sha256": "e183053a34722714601ded9af5251bf57715262df6336669022794b08a906945",
+      "bytes": 2002,
+      "lines": 58,
+      "previousSha256": "e183053a34722714601ded9af5251bf57715262df6336669022794b08a906945",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/generative-ui/tool-rendering",
+      "url": "https://docs.copilotkit.ai/generative-ui/tool-rendering.md",
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "title": "Tool Rendering",
+      "sha256": "678dda879de3dbcd44719d57ba3ede56d90ba66611a78507912c0defdc1df6dc",
+      "bytes": 3619,
+      "lines": 109,
+      "previousSha256": "678dda879de3dbcd44719d57ba3ede56d90ba66611a78507912c0defdc1df6dc",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/generative-ui/your-components/display-only",
+      "url": "https://docs.copilotkit.ai/generative-ui/your-components/display-only.md",
+      "routes": [
+        "/generative-ui/your-components/display-only"
+      ],
+      "title": "Your Components · Display-only",
+      "sha256": "1925d026b0cb3f76991aacc4c83c8bdb4cf471e817fa846b00eba8e43f1c3573",
+      "bytes": 2494,
+      "lines": 90,
+      "previousSha256": "1925d026b0cb3f76991aacc4c83c8bdb4cf471e817fa846b00eba8e43f1c3573",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/generative-ui/your-components/interactive",
+      "url": "https://docs.copilotkit.ai/generative-ui/your-components/interactive.md",
+      "routes": [
+        "/generative-ui/your-components/interactive"
+      ],
+      "title": "Your Components · Interactive",
+      "sha256": "58a13e84bc52d77faf3b9f5b15ccd09fbbc9978e0c266868e244f3bc55201c8e",
+      "bytes": 2673,
+      "lines": 73,
+      "previousSha256": "58a13e84bc52d77faf3b9f5b15ccd09fbbc9978e0c266868e244f3bc55201c8e",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/prebuilt-components",
+      "url": "https://docs.copilotkit.ai/prebuilt-components.md",
+      "routes": [
+        "/prebuilt-components"
+      ],
+      "title": "Prebuilt Components",
+      "sha256": "c9ee1e8bc466a8d17a60aed87d5620031c2f645f7f605c401e2157c38df1404c",
+      "bytes": 3213,
+      "lines": 131,
+      "previousSha256": "c9ee1e8bc466a8d17a60aed87d5620031c2f645f7f605c401e2157c38df1404c",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/programmatic-control",
+      "url": "https://docs.copilotkit.ai/programmatic-control.md",
+      "routes": [
+        "/programmatic-control"
+      ],
+      "title": "Programmatic Control",
+      "sha256": "7e716fe5eb0082a75e8aad8c007ab615366a9e92bde9d296020e330441442a03",
+      "bytes": 13349,
+      "lines": 475,
+      "previousSha256": "7e716fe5eb0082a75e8aad8c007ab615366a9e92bde9d296020e330441442a03",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/server-tools",
+      "url": "https://docs.copilotkit.ai/server-tools.md",
+      "routes": [
+        "/server-tools"
+      ],
+      "title": "Server Tools",
+      "sha256": "ab33bef8b9e236a65f47b84e8cde06e430181b8b655a679fb4a0254ba34e14c6",
+      "bytes": 4999,
+      "lines": 157,
+      "previousSha256": "ab33bef8b9e236a65f47b84e8cde06e430181b8b655a679fb4a0254ba34e14c6",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/shared-state",
+      "url": "https://docs.copilotkit.ai/shared-state.md",
+      "routes": [
+        "/shared-state"
+      ],
+      "title": "Shared State",
+      "sha256": "7b921b5a411affa529dc6e445aed0b79fb963d72a7de076bb79f925300b0cfc2",
+      "bytes": 3680,
+      "lines": 122,
+      "previousSha256": "7b921b5a411affa529dc6e445aed0b79fb963d72a7de076bb79f925300b0cfc2",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    }
+  ],
+  "sitemap": {
+    "newUnmapped": [],
+    "confirmedRemoved": [],
+    "urlsUnderRoot": 0
+  },
+  "counts": {
+    "unchanged": 13,
+    "changed": 8,
+    "new": 0,
+    "missing": 0,
+    "unstable": 0,
+    "error": 0
+  },
+  "highest": "high",
+  "durationMs": 1981
+}

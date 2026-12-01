@@ -1,0 +1,2682 @@
+{
+  "ranAt": "2026-09-16T08:06:25.274Z",
+  "baseline": false,
+  "docsRoot": "https://docs.copilotkit.ai/quickstart",
+  "pages": [
+    {
+      "docPath": "/backend/agent-runner",
+      "url": "https://docs.copilotkit.ai/backend/agent-runner.md",
+      "routes": [
+        "/backend/agent-runner"
+      ],
+      "title": "AgentRunner and persistence",
+      "sha256": "988f142517df091fe008040a4454926c42da5e1bbadd70e4ab4bf4ad8bf2b777",
+      "bytes": 12859,
+      "lines": 249,
+      "previousSha256": "53c4722abc5cbd64da0dbf4939176602009adbf4e959631b9b275c2150f053a2",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 69,
+          "lines": [
+            {
+              "op": "context",
+              "text": "registered agents.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Don't pass a `runner` on an Intelligence runtime\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "An Intelligence runtime wires `IntelligenceAgentRunner` itself, so it accepts no `runner` of",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "your own. Passing one is a type error, and a JavaScript caller who gets past the types is",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "refused at construction rather than having the option quietly dropped:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```text",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "Intelligence Runtime auto-wires its own `runner`; passing `runner` alongside",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "`intelligence` is not supported.",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Choosing a runner is a decision for a self-hosted runtime only. If you are converting an",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "existing runtime, see [Connect your runtime to Intelligence](/intelligence/connect-your-runtime).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Bounding in-memory history",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "`InMemoryAgentRunner` holds every thread's run history in a process-global",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Choosing a runner"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/backend/copilot-runtime",
+      "url": "https://docs.copilotkit.ai/backend/copilot-runtime.md",
+      "routes": [
+        "/backend/copilot-runtime"
+      ],
+      "title": "Copilot Runtime",
+      "sha256": "bf6de63de8a7ec1337c743b73783805e938145906614e622be0517b30d392a3e",
+      "bytes": 15330,
+      "lines": 349,
+      "previousSha256": "8c4aa376988aa852193390373592169207380536b470af6e604ad8b681d818e4",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 29,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "export const GET = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "export const POST = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "export const PATCH = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "export const DELETE = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Then point your frontend at the endpoint:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Setting up the runtime",
+          "language": "ts"
+        },
+        {
+          "startLine": 78,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **Simple mode:** pass a model string and let CopilotKit handle the rest. Best for quick setup. See [Quickstart](/quickstart).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **Factory mode:** bring your own AI SDK, TanStack AI, or custom LLM backend. Best when you need full control. See [Factory Mode](/backend/custom-agent).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Wiring an external agent: what to pass, and which URL\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Two mistakes account for most failures here.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`agents` takes `AbstractAgent` instances. A framework's own SDK client is not one — pass the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`@ag-ui/<framework>` wrapper for it, or a plain `HttpAgent`, rather than the client itself.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "And the URL an external agent takes is its **own** server or deployment, not",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`/api/copilotkit`. That path is the browser-to-runtime hop; this is the runtime-to-agent hop,",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "and they are different addresses. Each integration guide names the exact URL its framework",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "serves, including any required suffix.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"One agent instance runs one turn at a time\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "A `BuiltInAgent` refuses a second concurrent run on itself, with",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`Agent is already running. Call abortRun() first or create a new instance.` The instance in",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the examples here is created once at module scope, so on a server handling more than one",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "person the second concurrent request is the one that fails.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Per-thread state lives in the runner, not the agent, so the fix is to give each concurrent",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "run its own agent instance — construct it inside the request rather than at module scope —",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "or to serialise turns per user. A single shared instance is fine for local development and",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "for a single-user surface.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## The default agent",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Agents"
+        }
+      ]
+    },
+    {
+      "docPath": "/backend/runtime-endpoints",
+      "url": "https://docs.copilotkit.ai/backend/runtime-endpoints.md",
+      "routes": [
+        "/backend/runtime-endpoints"
+      ],
+      "title": "Runtime HTTP endpoints",
+      "sha256": "7dac576d83f3692f51d029f32840412cdd8ed3c3e612da864d68201ddd19f3f3",
+      "bytes": 22463,
+      "lines": 545,
+      "previousSha256": "53e5da526f749ab08f8abaabe6ea65095fd99a7c01e23a9c86a91e99f6a37dd3",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 212,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Enable Rich Threads routes",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "If the Inspector says **Finish setting up Rich Threads**, your Intelligence",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "license is active but the client did not find the features used to list and",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "inspect saved Threads. Complete these steps so Runtime info advertises those",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "features and the Inspector can load saved history.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "If the Inspector shows the Rich Threads setup view, the client did not find the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "features used to list and inspect saved Threads. This view is based on Runtime",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Threads capability, not license metadata. Complete these steps so Runtime info",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "advertises those features and the Inspector can load saved history.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "### Copy this prompt into your coding agent",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```text",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "Read https://docs.copilotkit.ai/backend/runtime-endpoints#enable-rich-threads-routes and finish setting up Rich Threads in this repository.",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "First inspect the repository's agent instructions, installed CopilotKit versions, Runtime adapter, frontend provider, route or proxy setup, and existing authentication. Preserve the current framework and deployment model. Preserve existing authentication middleware and access checks on every Runtime route.",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "Help me set this up in my CopilotKit app. Run this command and follow the instructions:",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "Follow the guide to enable the multi-route Runtime, align the frontend transport, and expose the full Runtime subtree for GET, POST, PATCH, and DELETE. Authenticate every Runtime route with onRequest. Set identifyUser from the existing server-verified signed-in application user. Enforce thread ownership for threads/events, threads/state, and agent/stop as described in https://docs.copilotkit.ai/auth#thread-authorization. Never use a fixed demo identity in production. If no trusted user identity or ownership source exists, stop and ask me which source to use.",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "npx --yes copilotkit@latest onboard start --intent add-rich-threads",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "Start the app. For a browser frontend, open Inspector and verify that Home shows Intelligence connected. Send one message, open Threads in Inspector, and confirm that the new thread contains the message. React Native does not include Inspector, so verify its new thread in the selected hosted Intelligence project instead. Run focused tests, lint, and typecheck. Report the files changed, commands run, and verification result. If blocked, explain the missing input; do not invent setup.",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "If it requires a CopilotKit CLI session check, you have permission to run it. Never reveal credentials or send optional diagnostic feedback reports.",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<Steps>",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Enable Rich Threads routes"
+        },
+        {
+          "startLine": 425,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  }),",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": ");",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"`basePath` is required, in both modes\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The Express and single-route handlers each throw at mount time when `basePath` is missing —",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`basePath must be provided for Express endpoint` and `... for single-route endpoint`",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "respectively — so the server fails to start rather than serving on the wrong paths. Give it",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the same path the route is mounted at.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Keep every runtime import on `/v2`\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Import the runtime from `@copilotkit/runtime/v2` (and the Express adapter from",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`@copilotkit/runtime/v2/express`). Reaching into the package root, `@copilotkit/runtime`,",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "gets you the v1 surface: a `CopilotRuntime` built there does not serve these routes, and the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "mismatch shows up as routes that 404 rather than as an import error.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The optional Inspector metadata operation uses the same endpoint with this",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "envelope:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Single-route mode"
+        }
+      ]
+    },
+    {
+      "docPath": "/headless-threads",
+      "url": "https://docs.copilotkit.ai/headless-threads.md",
+      "routes": [
+        "/headless-threads"
+      ],
+      "title": "Headless Threads",
+      "sha256": "583c8865e3a06ba942fbd727f8b690112fd4b66fdca3945e6e19e5c259bb5365",
+      "bytes": 11643,
+      "lines": 249,
+      "previousSha256": "6b98bc0706026bf9eea87a2793f6dd0d8d377dfbc44209b49a25f590b5a7bef1",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 213,
+          "lines": [
+            {
+              "op": "context",
+              "text": "      </Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Steps>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Driving one agent per thread",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`useThreads` lists and switches threads. To read or run an agent **scoped to a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "specific thread** — one open tab per thread, for instance — pass all three of",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`agentId`, `runtimeAgentId` and `threadId` to `useAgent`:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "const { agent } = useAgent({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  agentId: `chat-${threadId}`, // local id, unique per mounted thread",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  runtimeAgentId: \"default\",   // the one runtime agent they all route to",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  threadId,                    // the thread this instance is pinned to",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "This registers a private proxied agent per hook, so several threads can be",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "mounted at once against a single runtime agent. `agent.runAgent()` then",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "addresses that thread.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  The three properties are a matched set and partial combinations do not",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  compile. In particular `useAgent({ agentId, threadId })` is a type error: a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  runtime agent is a singleton, so pinning a thread directly onto it would let",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  two hooks sharing an `agentId` overwrite each other's thread. See the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  [`useAgent` reference](/reference/hooks/useAgent) for the full rules.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Next steps",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **Prebuilt UI:** [Threads Drawer](/prebuilt-components/copilot-threads-drawer) — the drop-in thread switcher ([React reference](/reference/components/CopilotThreadsDrawer))",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Driving one agent per thread"
+        },
+        {
+          "startLine": 245,
+          "lines": [
+            {
+              "op": "context",
+              "text": "- **Thread architecture:** [Threads & Persistence Architecture](/intelligence/threads-explained) — event replay model and WebSocket sync",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **Production self-hosting:** [Self-host CopilotKit Intelligence](/intelligence/self-hosting) — run the Threads platform inside your infrastructure with CopilotKit Engineering",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **API reference:** [useThreads](/reference/hooks/useThreads) — parameters, return values, types",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "- **API reference:** [useAgent](/reference/hooks/useAgent) — including the thread-scoped shape above",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Next steps"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/prebuilt-components/copilot-threads-drawer",
+      "url": "https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer.md",
+      "routes": [
+        "/prebuilt-components/copilot-threads-drawer"
+      ],
+      "title": "Threads Drawer",
+      "sha256": "26221fd0af627633e42dd3182b2458a92f6c1281d83cc4ea0487ac06d1f53b1d",
+      "bytes": 7237,
+      "lines": 160,
+      "previousSha256": "e637ee5fc253d24fe3af1150fcca5b2647840b0436a2afcccecd3dbee0135a68",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 77,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "export default function Page() {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  return (",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    <CopilotKitProvider runtimeUrl=\"/api/copilotkit\" publicLicenseKey=\"ck_pub_...\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    <CopilotKitProvider runtimeUrl=\"/api/copilotkit\">",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "      <CopilotChatConfigurationProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        <div style={{ display: \"flex\", height: \"100dvh\" }}>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          <CopilotThreadsDrawer />",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Set up the Threads Drawer",
+          "language": "tsx"
+        },
+        {
+          "startLine": 130,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## License",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "Threads require CopilotKit Intelligence. Without a license key, the drawer shows",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "a locked view in place of the list.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Threads require CopilotKit Intelligence. The drawer resolves its entitlement",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "through the Runtime, so the credential is server-side configuration rather than a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "prop on the provider. Which credential you set depends on how you deploy.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "**Managed Intelligence.** The project-scoped `CPK_INTELLIGENCE_API_KEY` is the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "credential, and the Runtime resolves the drawer's entitlement from your",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "organization's subscription. Managed project setup does not issue",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`COPILOTKIT_LICENSE_TOKEN`. That token is only for offline or self-hosted",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "licensing and does not replace the managed project API key. If the CLI created",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "your project, the key is already in `.env` and the drawer needs nothing further.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "**Self-hosted and OSS.** Give the Runtime a license token, either as the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`licenseToken` option or as the `COPILOTKIT_LICENSE_TOKEN` environment variable.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The option wins when you set both. Without a token the drawer shows a locked",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "view with an Upgrade link in place of the list, and it issues no thread",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "requests.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The locked view appears whenever the Runtime reports no active entitlement: a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "self-hosted deployment whose license token is missing or expired, or a managed",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "project whose subscription is inactive.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Related",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "License"
+        }
+      ]
+    },
+    {
+      "docPath": "/quickstart",
+      "url": "https://docs.copilotkit.ai/quickstart.md",
+      "routes": [
+        "/",
+        "/quickstart",
+        "/doc-sync"
+      ],
+      "title": "Introduction",
+      "sha256": "e0bddc56f11f5407e3dc0d0a574cf25689ff53a39c19d4df00eaea71640bf759",
+      "bytes": 9053,
+      "lines": 289,
+      "previousSha256": "7d37f4cbfa30128ed49ca84cfd94c33a820d6c32e25866bbcf244e6ae78a6483",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 94,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        export const GET = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        export const POST = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        export const PATCH = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        export const DELETE = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "    </Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "    <Step>",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Setup Copilot Runtime",
+          "language": "ts"
+        },
+        {
+          "startLine": 103,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        Wrap your application with the CopilotKit provider:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        ```tsx title=\"app/providers.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "        \"use client\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        import { CopilotKitProvider } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        export function Providers({ children }: { children: React.ReactNode }) {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          return (",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            <CopilotKitProvider runtimeUrl=\"/api/copilotkit\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "              {children}",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            </CopilotKitProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          );",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        }",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        `app/layout.tsx` is a server component and cannot import the provider",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        directly, so it renders your client file instead:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ```tsx title=\"app/layout.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "        import { CopilotKitProvider } from \"@copilotkit/react-core/v2\"; // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        import { Providers } from \"./providers\"; // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        import \"@copilotkit/react-core/v2/styles.css\"; // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        import './globals.css';",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Configure CopilotKit Provider",
+          "language": "tsx"
+        },
+        {
+          "startLine": 132,
+          "lines": [
+            {
+              "op": "context",
+              "text": "            <html lang=\"en\">",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "              <body>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                {/* [!code highlight:3] */}",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "                <CopilotKitProvider runtimeUrl=\"/api/copilotkit\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                <Providers>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                  {children}",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "                </CopilotKitProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                </Providers>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "              </body>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "            </html>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          );",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Configure CopilotKit Provider",
+          "language": "tsx"
+        },
+        {
+          "startLine": 155,
+          "lines": [
+            {
+              "op": "context",
+              "text": "        Add the CopilotSidebar component to your page:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ```tsx title=\"app/page.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "        \"use client\"; // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        import { CopilotSidebar } from \"@copilotkit/react-core/v2\"; // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        export default function Page() {",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Add the chat interface",
+          "language": "tsx"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/inspector",
+      "url": "https://docs.copilotkit.ai/inspector.md",
+      "routes": [
+        "/inspector"
+      ],
+      "title": "Inspector",
+      "sha256": "98b3ec39c354849fe0bdaba3798826383796447607d7d4e130dea4b8a560af51",
+      "bytes": 9439,
+      "lines": 188,
+      "previousSha256": "b22566fb682013878107050ee934cd901c61e0965b7a465839c73a36229b3d0d",
+      "outcome": "changed",
+      "severity": "medium",
+      "hunks": [
+        {
+          "startLine": 1,
+          "lines": [
+            {
+              "op": "context",
+              "text": "# Inspector",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "> Inspector for debugging actions, readables, agent status, messages, and context.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "> Verify your setup, debug agent runs, reproduce issues, and review Threads and Learning.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<video",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Inspector"
+        },
+        {
+          "startLine": 13,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  muted",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "/>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "## What it shows",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "The CopilotKit Inspector overlays your development application so you can",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "verify the connection, investigate a run, and work with Threads and Learning",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "without leaving the page.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "The CopilotKit Inspector is a built-in debugging tool that overlays on your app.",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "The first open lands on **Home**. Later opens return to the last pane you used.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Reach for Inspector after a [quickstart](/quickstart) to verify that the pieces",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "are connected, while adding tools or shared state, or when you need to reproduce",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "an issue from a real conversation. Inspector shows what the browser received;",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "[Runtime Debug Mode](/troubleshooting/debug-mode) adds the server-side view, and",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "[Error Debugging & Observability](/troubleshooting/error-debugging) covers",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "production error reporting.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| Feature | Description |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| --- | --- |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| **Home** | Project, runtime, services, and CopilotKit news. |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| **Threads** | Inspect real Threads and their messages, AG-UI events, and state. |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| **Memory** | Inspect long-term memory when Intelligence exposes it. |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| **AG-UI Events** | View the raw AG-UI event stream between your frontend and agent in real time. |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| **Available Agents** | See which agents are connected and available to your app. |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| **Agent State** | Inspect your agent's current state as it updates. |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| **Frontend Tools** | See what tools you've defined on the frontend and their parameter schemas. |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| **Context** | View the context you've provided to the agent, including readables and document context. |",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| **Project Context** | See trusted organization, project, plan, Thread usage, expiry, and license-aware actions when the Runtime supplies them. |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Choose what you need to do",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "## Navigation and Threads",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "| Your goal                                      | Start here                          |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| ---------------------------------------------- | ----------------------------------- |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Confirm that CopilotKit is connected           | **Home**, then **Agent**            |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Find out why a run or tool failed              | The red launcher or error pill      |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Follow messages, events, tools, state, context | **Agent** and the **Inspect** panes |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Reproduce a saved conversation safely          | **Threads** → **Try from here**     |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Continue a saved Thread in your application    | **Threads** → **View in your app**  |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Enable or repair Intelligence                  | **Home** or a locked **Threads**    |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| Review what Learning found                     | **Learning**                        |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "The sidebar has three groups: **Home**, **Workbench** (Threads, Memory), and",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "**Inspect** (Agent, AG-UI Events, Frontend Tools, Context). Capabilities appears",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "only when an A2UI catalog is present. **Talk to an Engineer** stays in the",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "sidebar footer.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Show Inspector and confirm your setup",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "When Intelligence is connected, Home shows a small **Intelligence connected**",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "chip on the right of **What's going on**. Open a real Thread to inspect its",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "**Messages**, **AG-UI Events**, and **State**. Metadata updates do not change the",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "selected Thread.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "In a development build, click the Inspector button in the corner of your",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "application. The first open lands on **Home**; later opens return to the last",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "pane you used.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "When Threads has no real rows, or when Threads is locked, the Inspector keeps",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "the overview video, three local example threads, their detail tabs, and the",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "guided tour. The examples do not send real Thread requests. With reduced motion",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "enabled, the video starts paused with a labelled Play control. If the media",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "fails, fallback text appears while the examples, details, and tour stay usable.",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "What it shows",
+          "truncated": true
+        },
+        {
+          "startLine": 156,
+          "lines": [
+            {
+              "op": "context",
+              "text": "</CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "Set `enableInspector` to `true` to show it on another host, including in a",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "production build. CopilotKit always uses an explicit `true` or `false` value.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Vue uses `:enable-inspector=\"false\"`; Angular uses",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`provideCopilotKit({ enableInspector: false })`.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "`NEXT_PUBLIC_COPILOTKIT_LICENSE_KEY` is a browser-visible publishable key and is",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "a **different credential** from the server-side `CPK_INTELLIGENCE_API_KEY` that",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "`copilotkit project select` writes into your `.env`. The server-side key is",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "consumed by the `CopilotKitIntelligence` client described in",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "[Runtime endpoints](/backend/runtime-endpoints). Do not substitute one for the",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "other, and never expose the server-side key to the browser.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "See the [`CopilotKit` provider reference](/reference/components/CopilotKit) for",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the complete React provider API.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Pop-out keeps the same live session in a separate browser window. A temporary",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "hide removes the overlay and launcher on the current domain until the selected",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "period ends.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Understand project and usage information",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "An Intelligence-backed Runtime can supply trusted organization, project, plan,",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Thread usage, retention, and action metadata. Home shows valid project context;",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the Threads footer shows valid usage and relevant actions.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Inspector opens only action URLs supplied by the Runtime. It never constructs a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "project URL or uses a fixed signup fallback. If metadata and Runtime license",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "states conflict, Runtime status wins and Inspector hides the incompatible",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "action.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Finite plans show `used / limit Threads` and a progress bar. Unlimited plans",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "show the used count without a bar. **Limit unavailable** means the Runtime sent",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "a used count without a numeric limit. **Expiring Soon** is a retention threshold",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "within the next 24 hours; it does not mean Inspector locked or deleted a Thread.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Older Runtime, Core, and Inspector versions remain compatible without a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "synchronized deployment. Explicit `threadEndpoints` remain authoritative, and",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "metadata never enables Thread work.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Showing or hiding the Inspector"
+        }
+      ]
+    },
+    {
+      "docPath": "/backend/custom-agent",
+      "url": "https://docs.copilotkit.ai/backend/custom-agent.md",
+      "routes": [
+        "/backend/custom-agent"
+      ],
+      "title": "Use any model router",
+      "sha256": "084b6e20f04d63c9d2924719774238a91f005f433b0dfc389fda8304185b9987",
+      "bytes": 17839,
+      "lines": 563,
+      "previousSha256": "9bed16faf020f2212aecc77556722d2355426e411a736f2055bfa155f02e5cd3",
+      "outcome": "changed",
+      "severity": "low",
+      "hunks": [
+        {
+          "startLine": 170,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "CopilotKit handles everything else: `RUN_STARTED` and `RUN_FINISHED` lifecycle events, stream-to-AG-UI conversion, error handling, and abort/cancellation. Your factory never needs to emit lifecycle events.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Don't call `.abort()` on the controller you were handed\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`abortController` is passed in for backends like TanStack AI that require a full",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`AbortController` — hand it to them and let them own it. Aborting it yourself from inside the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "factory cancels the stream underneath CopilotKit rather than through it, so the run's own",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "teardown does not happen. To cancel a run, call `abortRun()` on the agent. For anything that",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "accepts a signal — the AI SDK, `fetch`, a custom backend — pass `abortSignal` instead.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The `runner: new InMemoryAgentRunner()` in the examples above is the persistence",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "backend that stores threads in process memory. To understand the runner",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "abstraction and how to swap in durable persistence, see",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "How It Works"
+        }
+      ]
+    },
+    {
+      "docPath": "/server-tools",
+      "url": "https://docs.copilotkit.ai/server-tools.md",
+      "routes": [
+        "/server-tools"
+      ],
+      "title": "Server Tools",
+      "sha256": "934c73c131b96276872712a547e69b5b3547619cb0f699235eaed7af48d026d4",
+      "bytes": 7404,
+      "lines": 198,
+      "previousSha256": "ab33bef8b9e236a65f47b84e8cde06e430181b8b655a679fb4a0254ba34e14c6",
+      "outcome": "changed",
+      "severity": "low",
+      "hunks": [
+        {
+          "startLine": 12,
+          "lines": [
+            {
+              "op": "context",
+              "text": "- You want type-safe tool parameters with validation",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- The tool logic requires server-side secrets or resources",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"The tool runs on the server; the UI still runs in the browser\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`execute` runs on your server, so it can reach secrets, a database, or an internal service —",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "and it cannot touch the DOM, component state, or anything else in the page. When the *action*",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "itself belongs in the browser, use [`useFrontendTool`](/frontend-tools) instead.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Rendering is separate from executing. A server tool's call still streams to the browser, so",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "you can give it UI with a render-only `useRenderTool` registration under the same tool name",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "while `execute` keeps running on the server.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Defining a tool",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```typescript title=\"src/copilotkit.ts\"",
+              "kind": "fence-open"
+            }
+          ],
+          "severity": "low",
+          "heading": "When should I use this?"
+        },
+        {
+          "startLine": 47,
+          "lines": [
+            {
+              "op": "context",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"`parameters` takes a schema validator, not JSON Schema\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`parameters` must be a Standard Schema v1 validator — Zod, Valibot, ArkType and others",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "qualify. Handing it a plain JSON Schema object throws while the tool's schema is being",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "converted. The validator is also what gives `execute` its inferred argument type, so a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "hand-written JSON Schema loses that too.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Tool response",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Tools can return any JSON-serializable value. The agent uses the response to continue the conversation.",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Defining a tool"
+        },
+        {
+          "startLine": 62,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Pass an array of tools — the agent chooses which to call based on the user's request:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Two names to avoid\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`AGUISendStateSnapshot` and `AGUISendStateDelta` are injected for you whenever the Built-in",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Agent makes the model call itself. Defining your own tool under either name replaces the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "built-in one and breaks shared state.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "A server tool also wins any name collision with a frontend tool: define `getWeather` on both",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "sides and the model only ever sees the server one, so the frontend handler never fires. Give",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "each side a distinct name when both need their own.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```typescript title=\"src/copilotkit.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "const searchDocs = defineTool({",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  name: \"searchDocs\",",
+              "kind": "code"
+            }
+          ],
+          "severity": "low",
+          "heading": "Multiple tools"
+        },
+        {
+          "startLine": 156,
+          "lines": [
+            {
+              "op": "context",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Return plain data\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Whatever a tool returns is serialized before the model sees it. A class instance, a circular",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "reference, or anything else `JSON.stringify` refuses is replaced by a placeholder string",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "naming the tool, and the model reasons over that instead of your data. Return plain objects, arrays and primitives — including for error shapes.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Multi-step tool calling",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "By default, the agent performs a single step. If your agent needs to chain tool calls (e.g., search first, then create a ticket), set `maxSteps`:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Error handling"
+        },
+        {
+          "startLine": 182,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<Callout type=\"info\">",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "See [Advanced Configuration](/advanced-configuration) for more options like `toolChoice`, `temperature`, and `providerOptions`.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"A factory ignores the `tools` array\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Everything on this page describes a Built-in Agent constructed with `model` and `tools`. If",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "you build one from a `factory` instead, the `tools` array is not read — the factory owns the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "model call, so it has to pass the tools itself. Convert them with",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`convertToolDefinitionsToVercelAITools` for an AI SDK factory, or the equivalent converter for",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "your runner, and pass the result into the call the factory makes.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<Callout type=\"info\" title=\"Using a custom backend?\">",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Multi-step tool calling"
+        }
+      ]
+    },
+    {
+      "docPath": "/advanced-configuration",
+      "url": "https://docs.copilotkit.ai/advanced-configuration.md",
+      "routes": [
+        "/advanced-configuration"
+      ],
+      "title": "Advanced Configuration",
+      "sha256": "65adfb543edeb6418f5bea120ca1463bdae36d60981c44646ac49c30c9502d2a",
+      "bytes": 5734,
+      "lines": 149,
+      "previousSha256": "65adfb543edeb6418f5bea120ca1463bdae36d60981c44646ac49c30c9502d2a",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/agent-app-context",
+      "url": "https://docs.copilotkit.ai/agent-app-context.md",
+      "routes": [
+        "/agent-app-context"
+      ],
+      "title": "Agent Context",
+      "sha256": "80245f0568c8149eec91d61b02fe1c900188423091fe0533c833d9164ac843be",
+      "bytes": 4514,
+      "lines": 142,
+      "previousSha256": "80245f0568c8149eec91d61b02fe1c900188423091fe0533c833d9164ac843be",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/auth",
+      "url": "https://docs.copilotkit.ai/auth.md",
+      "routes": [
+        "/auth"
+      ],
+      "title": "Authentication",
+      "sha256": "1cd791c0fb30d6018dc53d4c929f446b8aa7933cb66270b59b90fd0dc0759bdd",
+      "bytes": 17888,
+      "lines": 365,
+      "previousSha256": "1cd791c0fb30d6018dc53d4c929f446b8aa7933cb66270b59b90fd0dc0759bdd",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/backend/ag-ui",
+      "url": "https://docs.copilotkit.ai/backend/ag-ui.md",
+      "routes": [
+        "/backend/ag-ui"
+      ],
+      "title": "Connect AG-UI agents",
+      "sha256": "4507db28452fd2976db0842ebb8299565386fb0a1f25e908ffd23e8f9f0f8942",
+      "bytes": 3916,
+      "lines": 125,
+      "previousSha256": "4507db28452fd2976db0842ebb8299565386fb0a1f25e908ffd23e8f9f0f8942",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/custom-look-and-feel/headless-ui",
+      "url": "https://docs.copilotkit.ai/custom-look-and-feel/headless-ui.md",
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "title": "Headless UI",
+      "sha256": "16e83023e7c73841f0ac77450c02287be3bdd31b2be81d670dcb601f2e52ada5",
+      "bytes": 4507,
+      "lines": 167,
+      "previousSha256": "16e83023e7c73841f0ac77450c02287be3bdd31b2be81d670dcb601f2e52ada5",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/custom-look-and-feel/slots",
+      "url": "https://docs.copilotkit.ai/custom-look-and-feel/slots.md",
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "title": "Slots",
+      "sha256": "f52f4d479b8620f2ee18f9f51c0b9edffe243ac243f30135befd9dd7991e73c0",
+      "bytes": 10416,
+      "lines": 315,
+      "previousSha256": "f52f4d479b8620f2ee18f9f51c0b9edffe243ac243f30135befd9dd7991e73c0",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/frontend-tools",
+      "url": "https://docs.copilotkit.ai/frontend-tools.md",
+      "routes": [
+        "/frontend-tools"
+      ],
+      "title": "Frontend Tools",
+      "sha256": "e183053a34722714601ded9af5251bf57715262df6336669022794b08a906945",
+      "bytes": 2002,
+      "lines": 58,
+      "previousSha256": "e183053a34722714601ded9af5251bf57715262df6336669022794b08a906945",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/generative-ui/tool-rendering",
+      "url": "https://docs.copilotkit.ai/generative-ui/tool-rendering.md",
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "title": "Tool Rendering",
+      "sha256": "678dda879de3dbcd44719d57ba3ede56d90ba66611a78507912c0defdc1df6dc",
+      "bytes": 3619,
+      "lines": 109,
+      "previousSha256": "678dda879de3dbcd44719d57ba3ede56d90ba66611a78507912c0defdc1df6dc",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/generative-ui/your-components/display-only",
+      "url": "https://docs.copilotkit.ai/generative-ui/your-components/display-only.md",
+      "routes": [
+        "/generative-ui/your-components/display-only"
+      ],
+      "title": "Your Components · Display-only",
+      "sha256": "1925d026b0cb3f76991aacc4c83c8bdb4cf471e817fa846b00eba8e43f1c3573",
+      "bytes": 2494,
+      "lines": 90,
+      "previousSha256": "1925d026b0cb3f76991aacc4c83c8bdb4cf471e817fa846b00eba8e43f1c3573",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/generative-ui/your-components/interactive",
+      "url": "https://docs.copilotkit.ai/generative-ui/your-components/interactive.md",
+      "routes": [
+        "/generative-ui/your-components/interactive"
+      ],
+      "title": "Your Components · Interactive",
+      "sha256": "58a13e84bc52d77faf3b9f5b15ccd09fbbc9978e0c266868e244f3bc55201c8e",
+      "bytes": 2673,
+      "lines": 73,
+      "previousSha256": "58a13e84bc52d77faf3b9f5b15ccd09fbbc9978e0c266868e244f3bc55201c8e",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/model-selection",
+      "url": "https://docs.copilotkit.ai/model-selection.md",
+      "routes": [
+        "/model-selection"
+      ],
+      "title": "Model Selection",
+      "sha256": "374fe8cc4583ad99dc738d48140f4ed9a9ae2c86b27fc6f1f949f3b7ace60357",
+      "bytes": 6603,
+      "lines": 206,
+      "previousSha256": "374fe8cc4583ad99dc738d48140f4ed9a9ae2c86b27fc6f1f949f3b7ace60357",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/prebuilt-components",
+      "url": "https://docs.copilotkit.ai/prebuilt-components.md",
+      "routes": [
+        "/prebuilt-components"
+      ],
+      "title": "Prebuilt Components",
+      "sha256": "c9ee1e8bc466a8d17a60aed87d5620031c2f645f7f605c401e2157c38df1404c",
+      "bytes": 3213,
+      "lines": 131,
+      "previousSha256": "c9ee1e8bc466a8d17a60aed87d5620031c2f645f7f605c401e2157c38df1404c",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/programmatic-control",
+      "url": "https://docs.copilotkit.ai/programmatic-control.md",
+      "routes": [
+        "/programmatic-control"
+      ],
+      "title": "Programmatic Control",
+      "sha256": "7e716fe5eb0082a75e8aad8c007ab615366a9e92bde9d296020e330441442a03",
+      "bytes": 13349,
+      "lines": 475,
+      "previousSha256": "7e716fe5eb0082a75e8aad8c007ab615366a9e92bde9d296020e330441442a03",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/shared-state",
+      "url": "https://docs.copilotkit.ai/shared-state.md",
+      "routes": [
+        "/shared-state"
+      ],
+      "title": "Shared State",
+      "sha256": "7b921b5a411affa529dc6e445aed0b79fb963d72a7de076bb79f925300b0cfc2",
+      "bytes": 3680,
+      "lines": 122,
+      "previousSha256": "7b921b5a411affa529dc6e445aed0b79fb963d72a7de076bb79f925300b0cfc2",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/threads-lifecycle",
+      "url": "https://docs.copilotkit.ai/threads-lifecycle.md",
+      "routes": [
+        "/threads-lifecycle"
+      ],
+      "title": "Thread & History Lifecycle",
+      "sha256": "a457a7d1ac68b01aff7ee84e0a888874d14a45a58e7f6977cddf3d2f016aadf5",
+      "bytes": 15681,
+      "lines": 257,
+      "previousSha256": "a457a7d1ac68b01aff7ee84e0a888874d14a45a58e7f6977cddf3d2f016aadf5",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    }
+  ],
+  "sitemap": {
+    "newUnmapped": [],
+    "confirmedRemoved": [],
+    "urlsUnderRoot": 0
+  },
+  "counts": {
+    "unchanged": 15,
+    "changed": 9,
+    "new": 0,
+    "missing": 0,
+    "unstable": 0,
+    "error": 0
+  },
+  "highest": "high",
+  "durationMs": 2172
+}

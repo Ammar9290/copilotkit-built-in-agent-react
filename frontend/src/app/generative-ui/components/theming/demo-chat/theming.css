@@ -1,0 +1,6 @@
+/* Theming › Set variables in CSS, verbatim. Global once loaded (Next keeps
+   imported CSS for the session), so it can tint surfaces on routes visited
+   afterwards in the same tab. A value in `theme` wins over it. */
+.a2ui-surface {
+  --a2ui-color-accent: #d97706;
+}

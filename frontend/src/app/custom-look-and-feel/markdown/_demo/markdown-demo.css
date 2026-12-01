@@ -1,0 +1,22 @@
+/* Harness CSS for the Markdown Rendering samples. The doc names these classes
+   but publishes no rules for them; these just make the swap visible. */
+.my-link {
+  color: #c2410c;
+  font-weight: 600;
+  text-decoration: underline dotted;
+}
+
+.my-link::after {
+  content: " ↗";
+  font-size: 0.8em;
+}
+
+.my-heading {
+  margin: 0.75rem 0 0.25rem;
+  padding-left: 0.5rem;
+  border-left: 4px solid #c2410c;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
