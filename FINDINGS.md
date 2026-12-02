@@ -15,6 +15,8 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/core` ^1.
 
 - Next.js dev "N Issues" badge hidden with `devIndicators: false` (HARNESS, QA-RULES §1).
 
+- [Prebuilt Components](https://docs.copilotkit.ai/prebuilt-components) now redirects to `prebuilt-components/chat` (2026-12-02), so that entry is retired (`reachable: none`) and covered by CopilotChat; harness code kept.
+
 ## Build-only
 
 - Sample type errors kept verbatim (Slots implicit `any` / `data-testid`, `useDefaultRenderTool` `args`, `msg.content` as a React child, Programmatic Control tool-message lookup); `next.config.ts` sets `ignoreBuildErrors`.

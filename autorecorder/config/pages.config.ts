@@ -9,7 +9,9 @@
 import { definePages } from '../core/types';
 
 /** Registered but not recorded, with the reason printed on every run. */
-export const SKIP_RECORDING: Record<string, string> = {};
+export const SKIP_RECORDING: Record<string, string> = {
+  "prebuilt-components": "doc page now redirects to prebuilt-components/chat, 2026-12-02",
+};
 
 const SLOW = { replyStartMs: 180_000, replyStreamMs: 120_000 };
 
@@ -111,7 +113,7 @@ export const PAGES = definePages([
     ideFile: "frontend/src/app/custom-look-and-feel/css/_demo/chat-customization-css/page.tsx",
     startLine: 16,
     endLine: 30,
-    extraTabs: [{"filePath": "frontend/src/app/custom-look-and-feel/css/_demo/chat-customization-css/theme.css", "startLine": 5, "endLine": 44}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
+    extraTabs: [{"filePath": "frontend/src/app/custom-look-and-feel/css/_demo/chat-customization-css/theme.css", "startLine": 5, "endLine": 44}, {"filePath": "frontend/src/app/custom-look-and-feel/css/page.tsx", "startLine": 24, "endLine": 27}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
     prompt: "Hello there",
     prompts: ["Hello there", "Give me a markdown list of three fruits"],
     waitAfterPromptMs: 2500,
@@ -492,7 +494,7 @@ export const PAGES = definePages([
     ideFile: "frontend/src/app/api/copilotkit-mcp-apps/route.ts",
     startLine: 18,
     endLine: 50,
-    extraTabs: [{"filePath": "frontend/src/app/generative-ui/mcp-apps/_demo/mcp-apps/page.tsx", "startLine": 25, "endLine": 40}, {"filePath": "frontend/src/copilotkit/genui-main/factory/mcp-apps-factory.ts", "startLine": 42, "endLine": 64}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
+    extraTabs: [{"filePath": "frontend/src/app/generative-ui/mcp-apps/_demo/mcp-apps/page.tsx", "startLine": 25, "endLine": 40}, {"filePath": "frontend/src/copilotkit/genui-main/factory/mcp-apps-factory.ts", "startLine": 42, "endLine": 64}, {"filePath": "frontend/src/app/generative-ui/mcp-apps/page.tsx", "startLine": 40, "endLine": 53}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
     prompt: "Use Excalidraw to draw a simple flowchart with three steps.",
     prompts: ["Use Excalidraw to draw a simple flowchart with three steps.", "Sketch a system diagram"],
     waitAfterPromptMs: 4000,

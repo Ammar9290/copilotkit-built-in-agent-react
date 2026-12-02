@@ -35,11 +35,12 @@
    "group": "Basics",
    "child": true,
    "docPath": "prebuilt-components/chat",
-   "reachable": "sidebar",
+   "reachable": "none",
    "status": "✅",
    "findings": [],
    "notes": [
-    "2026-12-02: docs.copilotkit.ai/prebuilt-components now redirects to /prebuilt-components/chat; docPath follows the redirect (same doc as prebuilt-components-chat)."
+    "2026-12-02: docs.copilotkit.ai/prebuilt-components now redirects to /prebuilt-components/chat; docPath follows the redirect (same doc as prebuilt-components-chat).",
+    "2026-12-02: retired (reachable none): the page redirects to prebuilt-components/chat, which prebuilt-components-chat covers. Dropped from recording; harness code kept."
    ],
    "probed": false,
    "links": [
