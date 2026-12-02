@@ -34,11 +34,13 @@
    "kind": "guide",
    "group": "Basics",
    "child": true,
-   "docPath": "prebuilt-components",
+   "docPath": "prebuilt-components/chat",
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "2026-12-02: docs.copilotkit.ai/prebuilt-components now redirects to /prebuilt-components/chat; docPath follows the redirect (same doc as prebuilt-components-chat)."
+   ],
    "probed": false,
    "links": [
     {

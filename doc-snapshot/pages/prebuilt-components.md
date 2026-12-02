@@ -1,130 +1,79 @@
-# Prebuilt Components
+# CopilotChat
 
-> Drop-in chat components for your Built-in Agent.
+> Inline chat component you can place anywhere and size as needed.
 
+<!-- interactive demo: agentic-chat -->
 
-CopilotKit ships three prebuilt chat components that connect directly to your agent. Each is a wrapper around `CopilotChat` with a different layout — pick the one that fits your app and you're done.
+## What is this? [#what-is-this]
 
-<Callout type="info">
-  If you've completed the quickstart, you already have one of these set up.
-</Callout>
+`<CopilotChat>` is the base prebuilt chat surface. Drop it in wherever you
+want the chat to render and size it to fit your layout. `<CopilotSidebar>`
+and `<CopilotPopup>` are both thin wrappers over the same primitives; if you
+need a dedicated chat page or an inline pane alongside other content, this
+is the component you want.
 
-<IframeSwitcher
-  id="agentic-chat-example"
-  exampleUrl={`https://feature-viewer.copilotkit.ai/${props.framework || "langgraph"}/feature/agentic_chat?sidebar=false&chatDefaultOpen=false`}
-  codeUrl={`https://feature-viewer.copilotkit.ai/${props.framework || "langgraph"}/feature/agentic_chat?view=code&sidebar=false&codeLayout=tabs`}
-  exampleLabel="Demo"
-  codeLabel="Code"
-  height="700px"
-/>
+## When should I use this? [#when-should-i-use-this]
 
-## Setup
+Use `<CopilotChat>` when you want:
 
-Import the default styles in your root layout:
+- A full-bleed chat that fills its container
+- An inline chat pane as part of a larger page
+- A dedicated `/chat` route
+- Maximum layout freedom (no docked chrome or launcher)
 
-```tsx title="layout.tsx"
+For a collapsible docked chat, use [CopilotSidebar](/prebuilt-components/sidebar).
+For a floating bubble that overlays content, use [CopilotPopup](/prebuilt-components/popup).
+For saved conversations and switching between prior conversations, drop in the [Threads Drawer](/prebuilt-components/copilot-threads-drawer) (or go headless with [Headless Threads](/headless-threads)).
+
+## Basic setup [#basic-setup]
+
+Wrap your app in `<CopilotKit>` once (the provider wires the runtime, session,
+and agent registry) and render `<CopilotChat>` inside the layout of your
+choosing:
+
+```tsx
+import { CopilotKit, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 ```
 
-### CopilotChat
+Import from `@copilotkit/react-core/v2`. The `CopilotChat` in `@copilotkit/react-ui` is the [deprecated v1 chat](/migrate/v2).
 
-A flexible chat component that can be placed anywhere in your app and sized as needed.
+```typescript title="src/app/demos/agentic-chat/page.tsx"
+    <CopilotKit runtimeUrl="/api/copilotkit" agent="agentic_chat">
+      <Chat />
+    </CopilotKit>
+```
 
-```tsx title="page.tsx"
-// [!code word:CopilotChat]
-import { CopilotChat } from "@copilotkit/react-core/v2";
+## Code example [#code-example]
 
-export function YourComponent() {
-  return (
-    <CopilotChat
-      labels={{
-        welcomeMessageText: "Hi! How can I assist you today?",
-      }}
-    />
-  );
+A component that renders the chat. `useAgenticChatSuggestions` is a demo hook that wraps `useConfigureSuggestions` to add starter suggestions:
+
+```typescript title="src/app/demos/agentic-chat/page.tsx"
+function Chat() {
+  useAgenticChatSuggestions();
+  return <CopilotChat agentId="agentic_chat" />;
 }
 ```
 
-<img
-  src="https://cdn.copilotkit.ai/docs/copilotkit/images/copilotchat-example.gif"
-  alt="CopilotChat example"
-  className="w-full rounded-lg my-4"
-/>
+## Common props [#common-props]
 
-### CopilotSidebar
+`<CopilotChat>` is the root primitive. `<CopilotSidebar>` and `<CopilotPopup>`
+accept the same slots and labels, plus a few wrapper-specific props.
 
-Wraps your main content and provides a collapsible sidebar chat.
+| Prop | Description |
+|------|-------------|
+| `agentId` | Agent slug the chat should talk to (must match an agent configured on the runtime). |
+| `labels` | User-facing copy: header title, placeholder, welcome, disclaimer. |
+| `messageView` | Slot for the message list. See [slots](/custom-look-and-feel/slots). |
+| `input` | Slot for the composer area (text area, send button, disclaimer). |
+| `scrollView` | Slot for the scroll container (e.g. custom feather/gradient). |
+| `suggestionView` | Slot for the suggestion pills shown below messages. |
+| `welcomeScreen` | Slot for the empty-state. Pass `false` to disable. |
 
-```tsx title="page.tsx"
-// [!code word:CopilotSidebar]
-import { CopilotSidebar } from "@copilotkit/react-core/v2";
+## Styling [#styling]
 
-export default function YourApp() {
-  return (
-    <main>
-      <CopilotSidebar
-        defaultOpen={true}
-        labels={{
-          modalHeaderTitle: "Sidebar Assistant",
-          welcomeMessageText: "How can I help you today?",
-        }}
-      />
-      <h1>Your App</h1>
-    </main>
-  );
-}
-```
+`<CopilotChat>` is fully themable:
 
-<img
-  src="https://cdn.copilotkit.ai/docs/copilotkit/images/sidebar-example.gif"
-  alt="CopilotSidebar example"
-  className="w-full rounded-lg my-4"
-/>
-
-### CopilotPopup
-
-A floating chat bubble that sits alongside your content and toggles open/closed.
-
-```tsx title="page.tsx"
-// [!code word:CopilotPopup]
-import { CopilotPopup } from "@copilotkit/react-core/v2";
-
-export default function YourApp() {
-  return (
-    <main>
-      <h1>Your App</h1>
-      <CopilotPopup
-        labels={{
-          modalHeaderTitle: "Popup Assistant",
-          welcomeMessageText: "Need any help?",
-        }}
-      />
-    </main>
-  );
-}
-```
-
-<img
-  src="https://cdn.copilotkit.ai/docs/copilotkit/images/popup-example.gif"
-  alt="CopilotPopup example"
-  className="w-full rounded-lg my-4"
-/>
-
-## Customization
-
-All three components support the slot system for deep customization — from Tailwind classes to full component replacement:
-
-```tsx title="page.tsx"
-<CopilotChat
-  // Style slots with Tailwind classes
-  input={{
-    textArea: "text-blue-500",
-    sendButton: "bg-blue-600 hover:bg-blue-700",
-  }}
-  // Customize nested message slots
-  messageView={{
-    assistantMessage: "bg-blue-50 rounded-xl p-2",
-    userMessage: "bg-blue-100 rounded-xl",
-  }}
-/>
-```
+- **CSS variables / class overrides**: see [CSS customization](/custom-look-and-feel/css)
+- **Slots (subcomponents)**: see [slots](/custom-look-and-feel/slots)
+- **Fully headless**: see [headless UI](/custom-look-and-feel/headless-ui)

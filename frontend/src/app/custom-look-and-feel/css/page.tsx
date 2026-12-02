@@ -21,6 +21,11 @@ const V2_TOKENS = `[data-copilotkit] {
   --border: oklch(0.269 0 0);
 }`;
 
+// ADDED: v2 primary-color snippet the CSS page published 2026-12-02 (CSS Variables section).
+const V2_PRIMARY = `.my-chat [data-copilotkit] {
+  --primary: #222222;
+}`;
+
 const LABELS = `<CopilotChat
   labels={{
     welcomeMessageText: "Hello! How can I help you today?",
@@ -66,6 +71,7 @@ export default function Page() {
 
       <Panel title="Other samples on the page" description="Shown for reference — the demo already covers tokens and class overrides.">
         <div className="space-y-4">
+          <CodeBlock code={V2_PRIMARY} filename="globals.css — v2 primary color, as published" language="css" />
           <CodeBlock code={V2_TOKENS} filename="globals.css — v2 tokens, as published" language="css" />
           <CodeBlock code={LABELS} filename="labels — as published" language="tsx" />
         </div>

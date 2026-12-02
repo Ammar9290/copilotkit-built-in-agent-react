@@ -36,11 +36,19 @@ const runtime = new CopilotRuntime({
   },
 });`;
 
+// ADDED: third snippet (display modes, hostContext) added to the doc 2026-12-02.
 const DOC_PROVIDER_OPTS = `<CopilotKit runtimeUrl="/api/copilotkit" mcpApps={{ allowSameOriginFallback: true }}>
   {children}
 </CopilotKit>
 
 <CopilotKit runtimeUrl="/api/copilotkit" mcpApps={{ modelContext: true }}>
+  {children}
+</CopilotKit>
+
+<CopilotKit
+  runtimeUrl="/api/copilotkit"
+  mcpApps={{ hostContext: { availableDisplayModes: ["inline"] } }}
+>
   {children}
 </CopilotKit>`;
 

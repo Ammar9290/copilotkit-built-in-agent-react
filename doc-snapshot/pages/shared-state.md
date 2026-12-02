@@ -1,125 +1,270 @@
 # Shared State
 
-> Bidirectional state sharing between your app and the Built-in Agent.
+> Create a two-way connection between your UI and agent state.
 
-Share state bidirectionally between your React app and the Built-in Agent. Your app can read and write agent state, and the agent can update state that your UI reacts to in real time.
+## What is shared state? [#what-is-shared-state]
 
-## What is this?
+Agentic Copilots maintain a shared state that connects your UI with the agent's execution. This shared state lets you:
 
-Shared state lets your frontend and agent stay in sync. The agent can update state (like adding items to a list or changing a setting), and your React components re-render automatically. Your app can also write state that the agent can read.
+- Display the agent's current progress and intermediate results
+- Update the agent's state through UI interactions
+- React to state changes in real-time across your application
 
-## When should I use this?
+<ImageZoom
+  src="https://cdn.copilotkit.ai/docs/copilotkit/images/coagents/SharedStateCoAgents.gif"
+  alt="Shared State Demo"
+  width={1000}
+  height={1000}
+  className="rounded-lg shadow-lg border mt-0"
+/>
 
-- The agent should be able to modify your app's UI (add items, update fields, toggle settings)
-- You want real-time UI updates as the agent works
-- Your app needs to read what the agent is doing (progress indicators, intermediate results)
+<Callout type="info" title="See this in Inspector">
+  Open Inspector on localhost. Go to **Inspect**, then **Agent**.
+  The **Current State** section shows the agent state as the run proceeds.
+  With Intelligence on, you can also open a thread in **Rich Threads** and
+  click **State** to see its saved state.
 
-<Callout type="info">
-For a complete example of selecting a prepared control with structured AI judgments and returning user actions to the agent, follow the [CopilotKit + Jev cookbook](/cookbook/jev-generative-ui).
+  More detail: [Inspector](/inspector).
 </Callout>
 
-## Reading agent state
+## When should I use this? [#when-should-i-use-this]
 
-Use the `useAgent` hook to access the agent's current state:
+Use shared state when you want the agent and the user to collaborate through the
+same application state. The UI shows what the agent writes. The agent reads what
+the user changes in the UI.
 
-```tsx title="app/page.tsx"
-import { useAgent } from "@copilotkit/react-core/v2"; // [!code highlight]
+<OpsPlatformCTA
+  variant="inline"
+  title="Building stateful agents?"
+  body="Persistent threads ship with CopilotKit Intelligence on the free Developer tier."
+  surface="docs_shared_state"
+/>
 
-function TaskBoard() {
-  // [!code highlight:3]
-  const { agent } = useAgent();
+## Reading agent state [#reading-agent-state]
 
-  // Read state set by the agent // [!code highlight]
-  const tasks = (agent.state.tasks as any[]) ?? [];
+<Steps>
+  <Step>
+    ### No backend setup in config mode
 
-  return (
-    <div>
-      <h2>Tasks</h2>
-      <ul>
-        {tasks.map((task, i) => (
-          <li key={i}>
-            {task.title} — {task.status}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+    A `BuiltInAgent` built from configuration gets two state tools on every
+    run, `AGUISendStateSnapshot` and `AGUISendStateDelta`. When the model
+    calls one, the runtime sends the update to the frontend, and `useAgent`
+    re-renders. You declare nothing on the agent:
+
+    ```ts title="app/api/copilotkit/[[...slug]]/route.ts"
+    import { BuiltInAgent } from "@copilotkit/runtime/v2";
+
+    const builtInAgent = new BuiltInAgent({
+      model: "openai:gpt-6-luna",
+      prompt: SYSTEM_PROMPT,
+    });
+    ```
+
+    A factory owns its model call and its tool list, so in factory mode the
+    agent does not add these state tools for you.
+
+  </Step>
+  <Step>
+    ### Seed the state so the model sees its shape
+
+    The agent adds the current state to its system prompt only when the
+    state is not empty. Set a starting value from the UI, so the model knows
+    the keys and the shape of each item before its first update:
+
+    ```tsx title="app/page.tsx"
+    import { useEffect } from "react";
+    import { useAgent } from "@copilotkit/react-core/v2";
+
+    function TodoApp() {
+      const { agent } = useAgent();
+
+      // Seed the state, so the agent sees the shape of a todo in its prompt
+      useEffect(() => {
+        if (!agent.state.todos) {
+          agent.setState({ todos: [{ text: "Try the agent", done: false }] });
+        }
+      }, [agent]);
+
+      // ...
+    }
+    ```
+
+  </Step>
+</Steps>
+
+Subscribe a component to the agent's state with `useAgent`. Any time the agent
+mutates its state, for example via a tool call, the hook fires and your UI
+re-renders with the new values.
+
+```typescript title="src/app/demos/shared-state-read-write/page.tsx"
+  // Subscribe the component to agent state changes. Any time the agent
+  // mutates its state (e.g. via its `set_notes` tool) this hook fires,
+  // we re-render, and the sidebar panels reflect the new values.
+  const { agent } = useAgent({
+    agentId: "shared-state-read-write",
+    updates: [UseAgentUpdate.OnStateChanged],
+  });
 ```
 
-<Callout type="info">
-  `agent.state` is reactive — your component re-renders automatically when the agent updates state.
-</Callout>
+The returned `agent.state` is just a plain object. Read it like any other
+piece of React state and render the parts you care about: agent-written
+notes, structured outputs, progress indicators, anything the agent has put
+there.
 
-## Writing state from the frontend
+## Writing agent state [#writing-agent-state]
 
-You can also push state from the frontend to the agent:
+The same `agent` object exposes a `setState` setter. Calling it from a UI
+event handler pushes the new value into shared state, and the agent reads it
+back on its next turn. The UI's writes visibly steer the model.
 
-```tsx title="app/page.tsx"
-import { useAgent } from "@copilotkit/react-core/v2";
-
-function SettingsPanel() {
-  const { agent } = useAgent();
-
-  const handleThemeChange = (theme: string) => {
-    agent.setState({ // [!code highlight]
-      ...agent.state, // [!code highlight]
-      userPreferences: { theme }, // [!code highlight]
-    }); // [!code highlight]
+```typescript title="src/app/demos/shared-state-read-write/page.tsx"
+  // WRITE: every edit in the sidebar goes straight into agent state.
+  // On the agent's next turn, `PreferencesInjectorMiddleware` reads this
+  // back out of state and adds it to the system prompt — so the UI's
+  // writes visibly steer the model.
+  const handlePreferencesChange = (next: Preferences) => {
+    agent.setState({
+      preferences: next,
+      notes, // preserve what the agent has written
+    } as RWAgentState);
   };
+```
 
+This makes shared state two-way. The UI can also send the agent new inputs,
+such as preferences, selections, or partial work. These inputs do not go
+through the chat.
+
+The agent reads the new state on its next run. To run it right away, call
+`copilotkit.runAgent({ agent })` (from `useCopilotKit`) after `setState`.
+Running through `copilotkit` also sends your frontend tools and context with
+the run. To tell the model what changed, add a hint message first:
+
+```tsx
+const { copilotkit } = useCopilotKit();
+
+agent.setState({ language: newLanguage });
+agent.addMessage({
+  id: crypto.randomUUID(),
+  role: "user",
+  content: `the language has been updated to ${newLanguage}`,
+});
+await copilotkit.runAgent({ agent });
+```
+
+See [Programmatic control](/programmatic-control) for more ways to run the
+agent from code.
+
+## Rendering shared state in the UI [#rendering-shared-state-in-the-ui]
+
+Because `agent.state` is plain React data, the UI layer is whatever you'd
+normally build. The demo on this page wires the agent's outputs into a
+small card component and feeds user edits back through `setState`.
+
+```typescript title="src/app/demos/shared-state-read-write/notes-card.tsx"
+// Read-side render: this card reflects the agent-authored `notes` slice
+// of shared state. The parent page passes `state.notes` in; we never
+// touch agent state ourselves — we just render it. The Clear button is
+// a small write-back, exposed as an `onClear` prop.
+export function NotesCard({ notes, onClear }: NotesCardProps) {
   return (
-    <div>
-      <button onClick={() => handleThemeChange("dark")}>Dark Mode</button>
-      <button onClick={() => handleThemeChange("light")}>Light Mode</button>
-    </div>
+    <Card data-testid="notes-card" className="w-full">
+      <CardHeader>
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1.5">
+            <CardTitle>Agent Scratch pad</CardTitle>
+            <CardDescription>
+              The agent writes here via its{" "}
+              <code className="font-mono text-[11px] text-[#010507] dark:text-foreground">
+                set_notes
+              </code>{" "}
+              tool. The UI re-renders from shared state.
+            </CardDescription>
+          </div>
+          {notes.length > 0 && (
+            <Button
+              type="button"
+              onClick={onClear}
+              data-testid="notes-clear-button"
+              variant="destructive"
+              size="sm"
+              className="uppercase tracking-[0.14em] text-[10px]"
+            >
+              Clear
+            </Button>
+          )}
+        </div>
+      </CardHeader>
+
+      <CardContent>
+        {notes.length === 0 ? (
+          <div
+            data-testid="notes-empty"
+            className="text-sm text-[#838389] italic min-h-[160px] flex items-center justify-center text-center px-4 border border-dashed border-[#E9E9EF] rounded-xl bg-[#FAFAFC] dark:text-muted-foreground dark:border-border dark:bg-muted"
+          >
+            the agent will make observations about you and note them here!
+          </div>
+        ) : (
+          <ul
+            data-testid="notes-list"
+            className="space-y-2 text-sm text-[#010507] dark:text-foreground"
+          >
+            {notes.map((note, i) => (
+              <li
+                key={i}
+                data-testid="note-item"
+                className="flex gap-2 rounded-lg border border-[#E9E9EF] bg-[#FAFAFC] px-3 py-2 dark:border-border dark:bg-muted"
+              >
+                <span className="text-[#838389] font-mono text-xs leading-5 select-none dark:text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="flex-1">{note}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 ```
 
-## How it works
+Nothing about this is chat-specific: `useAgent` works in any component under
+`<CopilotKit>`, so you can render `agent.state` in your main view or canvas,
+not just inside the chat panel. See
+**[Render agent state in your app](/shared-state/rendering-in-app)** for the
+full main-view pattern.
 
-The Built-in Agent automatically has access to state tools (`AGUISendStateSnapshot` and `AGUISendStateDelta`) through the AG-UI protocol. When the agent calls these tools:
+## Streaming partial state updates [#streaming-partial-state-updates]
 
-1. The agent sends a state update (full snapshot or delta)
-2. The CopilotKit runtime delivers the update to the frontend via SSE
-3. Your `useAgent` hook receives the update and triggers a re-render
+By default, agent state only updates *between* backend checkpoints, so a
+long-running tool call appears as one big burst at the end. State streaming
+copies one tool argument into a state key while the model writes it. The UI
+shows the answer token by token.
 
-No additional backend configuration is required — state tools are available to the Built-in Agent by default.
+<WhenFrameworkSupports feature="shared-state-streaming">
 
-## Example: collaborative todo list
+> **Not available for CopilotKit's Built-in Agent yet.** The Shared State: Streaming demo for CopilotKit's Built-in Agent can't run yet, so its code isn't shown here.
 
-Here's a complete example where the agent can add and manage tasks:
+See **[State streaming](/shared-state/streaming)** for the full walkthrough,
+including the corresponding `useAgent` subscription on the frontend.
 
-```tsx title="app/page.tsx"
-import { CopilotChat } from "@copilotkit/react-core/v2";
-import { useAgent } from "@copilotkit/react-core/v2";
+</WhenFrameworkSupports>
 
-function TodoApp() {
-  const { agent } = useAgent();
+<WhenFrameworkSupports feature="shared-state-streaming" not>
 
-  const todos = (agent.state.todos as any[]) ?? [];
+State streaming isn't available on this framework yet. The UI gets the
+agent's state between checkpoints.
 
-  return (
-    <div style={{ display: "flex", gap: "1rem" }}>
-      <div>
-        <h2>My Todos</h2>
-        <ul>
-          {todos.map((todo, i) => (
-            <li key={i} style={{ textDecoration: todo.done ? "line-through" : "none" }}>
-              {todo.text}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <CopilotChat
-        labels={{
-          welcomeMessageText: "I can help manage your todos. Try 'Add a task to buy groceries'.",
-        }}
-      />
-    </div>
-  );
-}
-```
+</WhenFrameworkSupports>
 
-When you tell the agent "Add a task to buy groceries", it updates the shared state and your todo list renders the new item immediately.
+## Read-only context [#read-only-context]
+
+When the value is **UI-owned** and the agent should read it but never write
+it back, such as current user, selected record, or scroll position, reach for
+`useAgentContext` instead of full shared state. It publishes values as a
+one-way UI-to-agent channel that auto-unregisters on unmount.
+
+See **[Agent read-only context](/shared-state/agent-readonly)** for the
+full pattern.
+
+<IntegrationGrid path="shared-state" exclude={["agno", "agent-spec", "spring-ai", "langroid"]} />
