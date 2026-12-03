@@ -219,7 +219,7 @@ export function createByocJsonRenderAgent() {
         systemPrompts: [SYSTEM_PROMPT, ...systemPrompts],
         tools: [],
         modelOptions: {
-          temperature: 0.2,
+          // CHANGED: removed `temperature: 0.2` (gpt-6-luna: 400 Unsupported parameter 'temperature'); the doc shows no backend code and sets no temperature
           ...JSON_OBJECT_FORMAT,
         },
         abortController,
