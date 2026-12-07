@@ -380,16 +380,16 @@
       "child": true,
       "docPath": "generative-ui/components",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        5
+      ],
+      "notes": [
+        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #5."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-20-ComponentsAndSurfaces",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-components-surfaces",
@@ -399,16 +399,16 @@
       "child": true,
       "docPath": "generative-ui/components/surfaces",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        2
+      ],
+      "notes": [
+        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #2."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-21-Surfaces",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-components-catalogs",
@@ -418,16 +418,16 @@
       "child": true,
       "docPath": "generative-ui/components/catalogs",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        10
+      ],
+      "notes": [
+        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #10."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-22-Catalogs",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-components-standard-catalog",
@@ -437,16 +437,16 @@
       "child": true,
       "docPath": "generative-ui/components/standard-catalog",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        6
+      ],
+      "notes": [
+        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #6."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-23-StandardCatalog",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-components-state-and-actions",
@@ -456,16 +456,16 @@
       "child": true,
       "docPath": "generative-ui/components/state-and-actions",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        8
+      ],
+      "notes": [
+        "Issue: Nothing rendered: no generative-UI component after the run finished (reply: \"\")… Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #8."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-24-StateAndActions",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-components-theming",
@@ -475,16 +475,16 @@
       "child": true,
       "docPath": "generative-ui/components/theming",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        3
+      ],
+      "notes": [
+        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #3."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-25-Theming",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-components-transports",
@@ -494,16 +494,16 @@
       "child": true,
       "docPath": "generative-ui/components/transports",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        9
+      ],
+      "notes": [
+        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #9."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-26-Transports",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-components-markdown-mode",
@@ -532,16 +532,16 @@
       "child": true,
       "docPath": "generative-ui/components/from-a2ui",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        7
+      ],
+      "notes": [
+        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #7."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-28-AdoptFromA2UI",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-a2ui-dynamic-schema",
@@ -551,16 +551,16 @@
       "child": true,
       "docPath": "generative-ui/a2ui/dynamic-schema",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        11
+      ],
+      "notes": [
+        "Issue: Generated components failed to render: A2UI render error: Cannot read properties… Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #11."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-29-DynamicSchemaA2UI",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-a2ui-fixed-schema",
@@ -853,16 +853,16 @@
       "child": true,
       "docPath": "mcp-servers",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        4
+      ],
+      "notes": [
+        "Issue: The agent run finished with nothing rendered (9s in): no assistant message or UI… Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #4."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-45-MCPServers",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "model-selection",
