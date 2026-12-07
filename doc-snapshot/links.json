@@ -1,6 +1,6 @@
 {
  "root": "",
- "savedAt": "2026-12-02",
+ "savedAt": "2026-12-07",
  "pages": {
   "/prebuilt-components/popup": [
    "/custom-look-and-feel/slots",
@@ -274,9 +274,7 @@
   ],
   "/webmcp": [
    "/frontend-tools",
-   "/reference/angular/functions/registerFrontendTool",
-   "/reference/hooks/useFrontendTool",
-   "/reference/vue/hooks/useFrontendTool"
+   "/reference/hooks/useFrontendTool"
   ],
   "/multi-agent/subagents": [
    "/shared-state",

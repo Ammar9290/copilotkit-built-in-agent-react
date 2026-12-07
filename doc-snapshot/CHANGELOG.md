@@ -598,6 +598,25 @@ Content changed.
 
 ## 2026-12-02
 
+## 2026-12-07
+
+- quickstart: LOW prose (+1 / -1)
+- multimodal-attachments: LOW prose (+1 / -1)
+- prebuilt-components/copilot-threads-drawer: LOW prose (+1 / -1)
+- generative-ui/components: LOW prose (+1 / -1)
+- generative-ui/components/transports: LOW prose (+1 / -1)
+- generative-ui/components/markdown-mode: LOW prose (+2 / -2)
+- generative-ui/a2ui/dynamic-schema: LOW prose (+1 / -1)
+- generative-ui/open-generative-ui: LOW prose (+1 / -1)
+- shared-state/agent-readonly: LOW prose (+1 / -1)
+- webmcp: HIGH code, structure (+112 / -29)
+- human-in-the-loop/governed-actions: LOW prose (+1 / -1)
+- agent-app-context: live HTTP 404, snapshot left as is
+- generative-ui/your-components/interactive: live HTTP 404, snapshot left as is
+- threads-lifecycle: LOW prose (+2 / -2)
+- generative-ui/your-components/display-only: live HTTP 404, snapshot left as is
+- sidebar: not read (The operation was aborted due to timeout), baseline left as is
+
 - prebuilt-components/sidebar: NEW new (+78 / -0)
 - prebuilt-components/popup: NEW new (+77 / -0)
 - prebuilt-components/chat: NEW new (+80 / -0)
