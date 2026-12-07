@@ -176,11 +176,12 @@
       "child": true,
       "docPath": "custom-look-and-feel/markdown",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-07: live page has code; CI probe run 47825746687 passed 1/1. Needs a second probe pass before ✅.",
-        "Not in the team doc; the source harness marks it partial and not browser-verified. Not tested: needs a probe before a status."
+        "Not in the team doc; the source harness marks it partial and not browser-verified. Not tested: needs a probe before a status.",
+        "2026-12-07: CI probe passed twice (runs 47825746687/47836393547 react, 47826123325/47831815718 vue) -> ✅."
       ],
       "probed": true,
       "links": []
@@ -212,11 +213,12 @@
       "child": true,
       "docPath": "custom-look-and-feel/reasoning-messages",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-07: live page has code; CI probe run 47825746687 passed 1/1. Needs a second probe pass before ✅.",
-        "Not in the team doc; the source harness marks it unverified (depends on gpt-6-luna streaming a reasoning summary). Not tested: needs a probe."
+        "Not in the team doc; the source harness marks it unverified (depends on gpt-6-luna streaming a reasoning summary). Not tested: needs a probe.",
+        "2026-12-07: CI probe passed twice (runs 47825746687/47836393547 react, 47826123325/47831815718 vue) -> ✅."
       ],
       "probed": true,
       "links": []
@@ -229,11 +231,12 @@
       "child": true,
       "docPath": "multimodal-attachments",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-07: live page has code; CI probe run 47825746687 passed 1/1. Needs a second probe pass before ✅.",
-        "Not in the team doc; the source harness marks it partial and not browser-verified. Not tested: needs a probe."
+        "Not in the team doc; the source harness marks it partial and not browser-verified. Not tested: needs a probe.",
+        "2026-12-07: CI probe passed twice (runs 47825746687/47836393547 react, 47826123325/47831815718 vue) -> ✅."
       ],
       "probed": true,
       "links": []
@@ -246,11 +249,12 @@
       "child": true,
       "docPath": "voice",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-07: live page has code; CI probe run 47825746687 passed 1/1. Needs a second probe pass before ✅. (passed without OPENAI_TRANSCRIPTION_API_KEY; mic transcription itself not exercised)",
-        "Not in the team doc; the source harness marks it unverified and the mic needs OPENAI_TRANSCRIPTION_API_KEY (not set here). Not tested."
+        "Not in the team doc; the source harness marks it unverified and the mic needs OPENAI_TRANSCRIPTION_API_KEY (not set here). Not tested.",
+        "2026-12-07: CI probe passed twice (runs 47825746687/47836393547 react, 47826123325/47831815718 vue) -> ✅."
       ],
       "probed": true,
       "links": []
@@ -263,11 +267,12 @@
       "child": true,
       "docPath": "generative-ui/reasoning",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-07: live page has code; CI probe run 47825746687 passed 1/1. Needs a second probe pass before ✅.",
-        "Not in the team doc; shares its agent and demo with Reasoning Messages, unverified in the source harness. Not tested: needs a probe."
+        "Not in the team doc; shares its agent and demo with Reasoning Messages, unverified in the source harness. Not tested: needs a probe.",
+        "2026-12-07: CI probe passed twice (runs 47825746687/47836393547 react, 47826123325/47831815718 vue) -> ✅."
       ],
       "probed": true,
       "links": []
