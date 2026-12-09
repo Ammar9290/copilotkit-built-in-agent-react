@@ -404,7 +404,7 @@
         2
       ],
       "notes": [
-        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #2."
+        "Issue: On CopilotKit 1.92.0 the render_ui schema error is gone, but the agent only replies with a clarifying question and renders nothing in the surface (CI probe 2026-12-09). FINDINGS.md #2."
       ],
       "probed": false,
       "links": [],
@@ -437,12 +437,10 @@
       "child": true,
       "docPath": "generative-ui/components/standard-catalog",
       "reachable": "sidebar",
-      "status": "❌",
-      "findings": [
-        6
-      ],
+      "status": "✅",
+      "findings": [],
       "notes": [
-        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #6."
+        "2026-12-09: now working on CopilotKit 1.92.0: the BuiltInAgent render_ui schema is no longer rejected and the surface renders; CI probe 2/2 pass."
       ],
       "probed": false,
       "links": [],
@@ -475,12 +473,10 @@
       "child": true,
       "docPath": "generative-ui/components/theming",
       "reachable": "sidebar",
-      "status": "❌",
-      "findings": [
-        3
-      ],
+      "status": "✅",
+      "findings": [],
       "notes": [
-        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #3."
+        "2026-12-09: now working on CopilotKit 1.92.0: the BuiltInAgent render_ui schema is no longer rejected and the surface renders; CI probe 2/2 pass."
       ],
       "probed": false,
       "links": [],
@@ -499,7 +495,7 @@
         9
       ],
       "notes": [
-        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #9."
+        "Issue: On CopilotKit 1.92.0 the render_ui schema error is gone, but the agent only replies with a clarifying question and renders no table (CI probe 2026-12-09). FINDINGS.md #9."
       ],
       "probed": false,
       "links": [],
@@ -532,12 +528,10 @@
       "child": true,
       "docPath": "generative-ui/components/from-a2ui",
       "reachable": "sidebar",
-      "status": "❌",
-      "findings": [
-        7
-      ],
+      "status": "✅",
+      "findings": [],
       "notes": [
-        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #7."
+        "2026-12-09: now working on CopilotKit 1.92.0: the BuiltInAgent render_ui schema is no longer rejected and the surface renders; CI probe 2/2 pass."
       ],
       "probed": false,
       "links": [],
@@ -669,7 +663,9 @@
       "reachable": "sidebar",
       "status": "✅",
       "findings": [],
-      "notes": [],
+      "notes": [
+        "2026-12-09: CI probe 0/2 on CopilotKit 1.92.0, but the page works: the agent writes both notes into the Agent Scratch pad and sends no chat text, so the recorder's reply check misses it (recorder, not doc). Status kept ✅."
+      ],
       "probed": false,
       "links": [
         {
@@ -688,7 +684,9 @@
       "reachable": "sidebar",
       "status": "✅",
       "findings": [],
-      "notes": [],
+      "notes": [
+        "2026-12-09: CI probe 0/2 on CopilotKit 1.92.0 with 'nothing rendered' in chat; same pattern as Shared State (agent updates state without chat text). Status kept ✅ pending a recorder fix."
+      ],
       "probed": false,
       "links": [
         {

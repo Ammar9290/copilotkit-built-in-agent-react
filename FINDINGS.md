@@ -12,12 +12,8 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/core` ^1.
 - **Result:** both demos mount verbatim, but nothing on this backend emits an AG-UI interrupt, so the picker / app surface stays on its empty state (source harness evidence).
 
 ### [Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)
-**#2 The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders.**
-- **Result:** the CI recording failed on 2026-12-07 (run 47831805296); previously ✅, set ❌ by the owner.
-
-### [Theming](https://docs.copilotkit.ai/generative-ui/components/theming)
-**#3 The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders.**
-- **Result:** the CI recording failed on 2026-12-07 (run 47831805296); previously ✅, set ❌ by the owner.
+**#2 The agent answers with a question and renders nothing in the surface.**
+- **Result:** on CopilotKit 1.92.0 the `render_ui` schema error is gone and the agent replies, but only with a clarifying question; nothing renders (CI probe 2/2 fail, 2026-12-09). Was ✅ before 2026-12-07; set ❌ by the owner.
 
 ### [MCP Servers](https://docs.copilotkit.ai/mcp-servers)
 **#4 The agent run finished with nothing rendered (9s in): no assistant message or UI…**
@@ -27,21 +23,13 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/core` ^1.
 **#5 The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders.**
 - **Result:** the CI recording failed on 2026-12-07 (run 47831805296); previously ✅, set ❌ by the owner.
 
-### [Standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog)
-**#6 The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders.**
-- **Result:** the CI recording failed on 2026-12-07 (run 47831805296); previously ✅, set ❌ by the owner.
-
-### [Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui)
-**#7 The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders.**
-- **Result:** the CI recording failed on 2026-12-07 (run 47831805296); previously ✅, set ❌ by the owner.
-
 ### [State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions)
 **#8 Nothing rendered: no generative-UI component after the run finished (reply: "")…**
 - **Result:** the CI recording failed on 2026-12-07 (run 47831805296); previously ✅, set ❌ by the owner.
 
 ### [Transports](https://docs.copilotkit.ai/generative-ui/components/transports)
-**#9 The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders.**
-- **Result:** the CI recording failed on 2026-12-07 (run 47831805296); previously ✅, set ❌ by the owner.
+**#9 The agent answers with a question and renders no table.**
+- **Result:** on CopilotKit 1.92.0 the `render_ui` schema error is gone and the agent replies, but only with a clarifying question; nothing renders (CI probe 2/2 fail, 2026-12-09). Was ✅ before 2026-12-07; set ❌ by the owner.
 
 ### [Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs)
 **#10 The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders.**
