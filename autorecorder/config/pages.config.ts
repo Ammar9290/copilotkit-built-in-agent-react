@@ -529,6 +529,8 @@ export const PAGES = definePages([
     prompts: ["Remember that I prefer morning meetings and that I don't eat dairy.", "Say hi and introduce yourself.", "Suggest a weekend plan based on my interests."],
     waitAfterPromptMs: 3000,
     timeouts: SLOW,
+    // CHANGED 2026-12-09: on CopilotKit 1.92.0 the agent answers by writing the notes, with no chat text.
+    demo: { render: { selector: '[data-testid="notes-list"] li', timeoutMs: 60000, beatMs: 2500, isReply: true, required: "The agent never wrote a note to the Scratch pad." } },
   },
   {
     id: "shared-state-rendering-in-app",
@@ -544,6 +546,8 @@ export const PAGES = definePages([
     prompts: ["Add a task called \"Write the launch post\".", "Which tasks are done?"],
     waitAfterPromptMs: 2500,
     timeouts: SLOW,
+    // CHANGED 2026-12-09: on CopilotKit 1.92.0 the agent answers by adding the task to the canvas, with no chat text.
+    demo: { render: { selector: 'li:has-text("Write the launch post")', timeoutMs: 60000, beatMs: 2500, isReply: true, required: "The new task never appeared on the canvas." } },
   },
   {
     id: "shared-state-agent-readonly",
