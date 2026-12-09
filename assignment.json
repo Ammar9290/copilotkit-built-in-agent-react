@@ -802,7 +802,8 @@
       "findings": [],
       "notes": [
         "2026-12-07: untestable in CI: needs a WebMCP-enabled browser (Chrome 149+); CI probe 47825746687 0/2, the run finished with nothing rendered. Kept N/A.",
-        "Not in the team doc; needs Chrome 149+ with WebMCP enabled, which the CI Chromium lacks. Source harness: searchOrders() is never defined by the page. Not tested."
+        "Not in the team doc; needs Chrome 149+ with WebMCP enabled, which the CI Chromium lacks. Source harness: searchOrders() is never defined by the page. Not tested.",
+        "2026-12-09: page rewritten (HIGH code drift); it still needs Chrome 149+ with chrome://flags/#enable-webmcp-testing or an origin trial plus Chrome's Model Context Tool Inspector extension, which the CI/probe Chromium lacks -> still N/A, not filmed."
       ],
       "probed": true,
       "links": []

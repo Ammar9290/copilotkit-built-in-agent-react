@@ -598,6 +598,12 @@ Content changed.
 
 ## 2026-12-02
 
+## 2026-12-09 (webmcp, inspector)
+
+- webmcp: HIGH code, structure (+113 / -127)
+- inspector: LOW prose (+11 / -6)
+- sidebar: not read (nav tree not found in the page payload or HTML (docs site markup changed?)), baseline left as is
+
 ## 2026-12-07
 
 - quickstart: LOW prose (+1 / -1)

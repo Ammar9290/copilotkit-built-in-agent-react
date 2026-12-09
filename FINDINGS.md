@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/quickstart (React, no agent backend, so the agent is CopilotKit's `BuiltInAgent`; pages at the docs site root), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/core` ^1.91.0, `@ag-ui/client` ^1.0.5, `next` 16.4.6, `react` 19.3.1 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node, npm · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-10-30). CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/core` ^1.92.0, `@ag-ui/client` ^1.0.5, `next` 16.4.6, `react` 19.3.1 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node, npm · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-10-30). CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `npm run dev` and normal use of the page)
 
