@@ -133,7 +133,7 @@ Success looks like:
 
 Open **<http://localhost:3000>**.
 
-**For `/mcp-servers` and `/generative-ui/mcp-apps` only**, start the official reference servers in separate terminals **before** `npm run dev` (the `mcpClients` samples connect at import time). Start them from a shell with no API keys exported — server-everything's `get-env` tool hands its process environment to the model.
+**For `/mcp-servers` only**, start the official reference servers in separate terminals **before** `npm run dev` (the `mcpClients` samples connect at import time). Start them from a shell with no API keys exported — server-everything's `get-env` tool hands its process environment to the model.
 
 ```bash
 npm run mcp:everything       # → "MCP Streamable HTTP Server listening on port 3001"
@@ -213,7 +213,6 @@ Code on a page is never a re-typed approximation: each page reads real files via
 
 **`/generative-ui/hashbrown`** — **Try:** `Show me a sales dashboard with a revenue chart and key metrics`. **Pass:** the `{ui:[…]}` reply renders progressively as metric cards and Recharts charts. **Fail:** `Export prompt doesn't exist` — `@hashbrownai/*` was upgraded past 0.7.0 (§9.33).
 
-**`/generative-ui/mcp-apps`** — needs `npm run mcp:apps`. **Try:** `What time is it on the server?` **Pass:** a `get-time` call, then an iframe card from `ui://get-time/mcp-app.html`. **Fail:** plain text — port 3108 is not up.
 
 **`/generative-ui/open-generative-ui`** — **Try (minimal):** `Build an interactive bar chart of monthly signups with Chart.js`. **Pass:** a sandboxed iframe with a chart. **Try (advanced, `demo-chat/advanced`):** the Calculator suggestion. **Pass:** `evaluateExpression` logs in the console and the result appears in the iframe. **Fail:** a raw HTML code block.
 
@@ -229,7 +228,6 @@ Code on a page is never a re-typed approximation: each page reads real files via
 
 **`/human-in-the-loop/governed-actions`** — **Try:** `Send a $40 refund to customer 1182 via approve_governed_action with verdict require_approval`. **Pass:** an approval card with Approve/Reject; `allow`/`deny` verdicts resolve without asking. **Fail:** no card.
 
-**`/webmcp`** — **Pass:** the status line reports whether `document.modelContext` exists; in Chrome 149+ with WebMCP enabled, `searchOrders` appears in the Model Context Tool Inspector. **Every call throws** `searchOrders is not defined` (§9.39). **Fail:** the tool is missing from the inspector in a WebMCP-enabled browser.
 
 **`/agent-app-context`** *(not in the sidebar)* — `useAgentContext`. **Try:** `Who am I, and what am I working on?` **Pass:** Jane Smith and both projects, with no tool call.
 
@@ -299,7 +297,6 @@ Code on a page is never a re-typed approximation: each page reads real files via
 | `/generative-ui/a2ui/fixed-schema` | same | ✅ Working | Needs the scoped zod 3 link (§9.31). |
 | `/generative-ui/json-render` | same | ✅ Working | Test-plumbing imports commented out. |
 | `/generative-ui/hashbrown` | same | ✅ Working | Hashbrown pinned to 0.7.0 for the Code tab's `prompt`/`examples` (§9.33). Not yet run in a browser. |
-| `/generative-ui/mcp-apps` | same | ✅ Working | Needs `npm run mcp:apps`; the page publishes no server. |
 | `/generative-ui/open-generative-ui` | same | ✅ Working | Unpublished design skill commented out (§9.36). |
 | `/generative-ui/your-components/display-only` | same | ✅ Working | **Not in the doc sidebar.** |
 | `/generative-ui/your-components/interactive` | same | ✅ Working | **Not in the doc sidebar.** |
@@ -308,7 +305,6 @@ Code on a page is never a re-typed approximation: each page reads real files via
 | `/shared-state/agent-readonly` | same | ✅ Working | `demo-layout` stand-in. |
 | `/human-in-the-loop/index` | `/human-in-the-loop` | ✅ Working | Pattern 1 only; Pattern 2 (`useInterrupt`) has no built-in-agent demo. |
 | `/human-in-the-loop/governed-actions` | same | ✅ Working | HITL-tool path only; `useInterrupt` path skipped (§9.38). |
-| `/webmcp` | `/webmcp` | ⚠️ Partial | `searchOrders` undefined; needs Chrome 149+ (§9.39). |
 | `/agent-app-context` | same | ✅ Working | **Not in the doc sidebar.** |
 | `/server-tools` | `/server-tools` | ✅ Working | Prose-only change; other samples still reference undefined helpers (§9.10). |
 | `/mcp-servers` | `/mcp-servers` | ✅ Working | Needs `npm run mcp:everything`; placeholder hosts → local server (§9.40). |
@@ -554,7 +550,7 @@ Doc samples are reproduced verbatim, which is this repo's whole purpose — corr
 | State/threads reset on restart | `InMemoryAgentRunner` | By design. Subclass it and write through to a store, or use the Intelligence runner. |
 | `LanguageModelV4 is not assignable` | `@ai-sdk/openai` 4.x | Pin to the `ai-v6` line (3.x) — see §9.16. |
 | A2UI fixed-schema card blank or React error #31 | `src/a2ui/node_modules/zod` link missing, so A2UI definitions got zod 4 | `cd frontend && npm run postinstall` (or `npm install`). See §9.31. |
-| `/mcp-servers` or `/generative-ui/mcp-apps` run errors naming 3001/3002/3108 | The reference MCP server is not running | `npm run mcp:everything` / `mcp:everything:sse` / `mcp:apps`, then restart `next dev` for the `mcpClients` samples. |
+| `/mcp-servers` run errors naming 3001/3002 | The reference MCP server is not running | `npm run mcp:everything` / `mcp:everything:sse` / `mcp:apps`, then restart `next dev` for the `mcpClients` samples. |
 | `Export prompt doesn't exist in target module` | `@hashbrownai/*` upgraded past 0.7.0 | Keep both pinned to exactly 0.7.0 — see §9.33. |
 | `EALLOWREMOTE` on `npm install <pkg>` | npm 12 default | `npm install --allow-remote=all <pkg>`. |
 
@@ -649,9 +645,9 @@ Grouped as the doc sidebar groups them.
 
 **Basics** — [Prebuilt Components](https://docs.copilotkit.ai/prebuilt-components) · [Slots](https://docs.copilotkit.ai/custom-look-and-feel/slots) · [Headless UI](https://docs.copilotkit.ai/custom-look-and-feel/headless-ui) · [Programmatic Control](https://docs.copilotkit.ai/programmatic-control) · [Threads Drawer](https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer) · [Headless Threads](https://docs.copilotkit.ai/headless-threads) · [Frontend Tools](https://docs.copilotkit.ai/frontend-tools)
 
-**Generative UI** — [Components as Tools](https://docs.copilotkit.ai/generative-ui/tool-based) · [Tool Call Rendering](https://docs.copilotkit.ai/generative-ui/tool-rendering) · [Components and surfaces](https://docs.copilotkit.ai/generative-ui/components) ([Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces) · [Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs) · [Standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog) · [State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions) · [Theming](https://docs.copilotkit.ai/generative-ui/components/theming) · [Transports](https://docs.copilotkit.ai/generative-ui/components/transports) · [Markdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode) · [Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui)) · [Dynamic Schema A2UI](https://docs.copilotkit.ai/generative-ui/a2ui/dynamic-schema) · [Fixed Schema A2UI](https://docs.copilotkit.ai/generative-ui/a2ui/fixed-schema) · [JSON Render](https://docs.copilotkit.ai/generative-ui/json-render) · [Hashbrown](https://docs.copilotkit.ai/generative-ui/hashbrown) · [MCP Apps](https://docs.copilotkit.ai/generative-ui/mcp-apps) · [Open Generative UI](https://docs.copilotkit.ai/generative-ui/open-generative-ui) · [Display-only](https://docs.copilotkit.ai/generative-ui/your-components/display-only) † · [Interactive](https://docs.copilotkit.ai/generative-ui/your-components/interactive) †
+**Generative UI** — [Components as Tools](https://docs.copilotkit.ai/generative-ui/tool-based) · [Tool Call Rendering](https://docs.copilotkit.ai/generative-ui/tool-rendering) · [Components and surfaces](https://docs.copilotkit.ai/generative-ui/components) ([Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces) · [Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs) · [Standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog) · [State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions) · [Theming](https://docs.copilotkit.ai/generative-ui/components/theming) · [Transports](https://docs.copilotkit.ai/generative-ui/components/transports) · [Markdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode) · [Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui)) · [Dynamic Schema A2UI](https://docs.copilotkit.ai/generative-ui/a2ui/dynamic-schema) · [Fixed Schema A2UI](https://docs.copilotkit.ai/generative-ui/a2ui/fixed-schema) · [JSON Render](https://docs.copilotkit.ai/generative-ui/json-render) · [Hashbrown](https://docs.copilotkit.ai/generative-ui/hashbrown) · [Open Generative UI](https://docs.copilotkit.ai/generative-ui/open-generative-ui) · [Display-only](https://docs.copilotkit.ai/generative-ui/your-components/display-only) † · [Interactive](https://docs.copilotkit.ai/generative-ui/your-components/interactive) †
 
-**Interactivity** — [Shared State](https://docs.copilotkit.ai/shared-state) · [Render agent state in your app](https://docs.copilotkit.ai/shared-state/rendering-in-app) · [Agent Read-Only Context](https://docs.copilotkit.ai/shared-state/agent-readonly) · [HITL Overview](https://docs.copilotkit.ai/human-in-the-loop/index) · [Governed Action Approval UI](https://docs.copilotkit.ai/human-in-the-loop/governed-actions) · [WebMCP](https://docs.copilotkit.ai/webmcp) · [Agent Context](https://docs.copilotkit.ai/agent-app-context) †
+**Interactivity** — [Shared State](https://docs.copilotkit.ai/shared-state) · [Render agent state in your app](https://docs.copilotkit.ai/shared-state/rendering-in-app) · [Agent Read-Only Context](https://docs.copilotkit.ai/shared-state/agent-readonly) · [HITL Overview](https://docs.copilotkit.ai/human-in-the-loop/index) · [Governed Action Approval UI](https://docs.copilotkit.ai/human-in-the-loop/governed-actions) · [Agent Context](https://docs.copilotkit.ai/agent-app-context) †
 
 **Agent capabilities** — [Server Tools](https://docs.copilotkit.ai/server-tools) · [MCP Servers](https://docs.copilotkit.ai/mcp-servers) · [Model Selection](https://docs.copilotkit.ai/model-selection) · [Advanced Configuration](https://docs.copilotkit.ai/advanced-configuration) · [Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
 

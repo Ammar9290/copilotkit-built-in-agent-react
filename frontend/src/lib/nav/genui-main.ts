@@ -124,18 +124,6 @@ export const declarativeTail: RouteMeta[] = [
 /** Open-ended: MCP Apps, Open Generative UI. */
 export const openEnded: RouteMeta[] = [
   {
-    path: "/generative-ui/mcp-apps",
-    title: "MCP Apps",
-    docPath: "/generative-ui/mcp-apps",
-    folder: "Open-ended",
-    hasDemo: true,
-    nestedProvider: true,
-    summary:
-      "mcpApps.servers on the runtime points at the hosted Excalidraw MCP server; its UI-resource tools render as sandboxed iframes with no frontend code.",
-    status: "broken",
-    statusNote: `${TANSTACK_NOTE} Needs outbound access to https://mcp.excalidraw.com (override with MCP_SERVER_URL).`,
-  },
-  {
     path: "/generative-ui/open-generative-ui",
     title: "Open Generative UI",
     docPath: "/generative-ui/open-generative-ui",

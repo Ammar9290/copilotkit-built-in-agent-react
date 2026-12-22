@@ -33,7 +33,6 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'generative-ui-a2ui-fixed-schema': runPromptOrError,
   'generative-ui-json-render': runKeyboardSendAction,
   'generative-ui-hashbrown': runKeyboardSendAction,
-  'generative-ui-mcp-apps': runPromptOrError,
   'generative-ui-tool-based': runPromptOrError,
   'generative-ui-open-generative-ui': runOpenGenUiAction,
   'custom-look-and-feel-headless-ui': runKeyboardSendAction,

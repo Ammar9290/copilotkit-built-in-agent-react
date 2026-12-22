@@ -64,30 +64,6 @@ export const routes: RouteMeta[] = [
     statusNote: "Typechecks; not yet browser-verified. SqliteAgentRunner shown only (package not installed).",
   },
   {
-    path: "/backend/message-history",
-    title: "Message history",
-    docPath: "/backend/message-history",
-    folder: "Runtime",
-    hasDemo: true,
-    nestedProvider: true,
-    summary:
-      "messageFilter, runtime TrimHistoryMiddleware, and middleware on a self-managed HttpAgent, each against an agent that replies with the messages it received; the page's check script runs on render.",
-    status: "partial",
-    statusNote: "Typechecks except the doc's check script (one verbatim type error); not yet browser-verified.",
-  },
-  {
-    path: "/backend/self-managed-agents",
-    title: "Self-managed agents",
-    docPath: "/backend/self-managed-agents",
-    folder: "Runtime",
-    hasDemo: true,
-    nestedProvider: true,
-    summary:
-      "selfManagedAgents and agents__unsafe_dev_only HttpAgents talking straight to a local AG-UI endpoint, a key collision between them, and the combination with runtimeUrl.",
-    status: "partial",
-    statusNote: "Enterprise-plan feature; localhost behaviour only. Not yet browser-verified.",
-  },
-  {
     path: "/backend/ag-ui",
     title: "Connect AG-UI agents",
     docPath: "/backend/ag-ui",

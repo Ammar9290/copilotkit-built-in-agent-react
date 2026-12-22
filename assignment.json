@@ -821,27 +821,6 @@
       ]
     },
     {
-      "id": "generative-ui-mcp-apps",
-      "label": "MCP Apps",
-      "kind": "guide",
-      "group": "Generative UI",
-      "child": true,
-      "docPath": "generative-ui/mcp-apps",
-      "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [
-        "Team doc row is blank; status from the source harness README §8 (Working)."
-      ],
-      "probed": false,
-      "links": [
-        {
-          "clip": "BIA-react-33-MCPApps",
-          "loom": null
-        }
-      ]
-    },
-    {
       "id": "generative-ui-open-generative-ui",
       "label": "Open Generative UI",
       "kind": "guide",
@@ -994,24 +973,6 @@
           "loom": null
         }
       ]
-    },
-    {
-      "id": "webmcp",
-      "label": "WebMCP",
-      "kind": "guide",
-      "group": "Interactivity",
-      "child": true,
-      "docPath": "webmcp",
-      "reachable": "sidebar",
-      "status": "N/A",
-      "findings": [],
-      "notes": [
-        "2026-12-07: untestable in CI: needs a WebMCP-enabled browser (Chrome 149+); CI probe 47825746687 0/2, the run finished with nothing rendered. Kept N/A.",
-        "Not in the team doc; needs Chrome 149+ with WebMCP enabled, which the CI Chromium lacks. Source harness: searchOrders() is never defined by the page. Not tested.",
-        "2026-12-09: page rewritten (HIGH code drift); it still needs Chrome 149+ with chrome://flags/#enable-webmcp-testing or an origin trial plus Chrome's Model Context Tool Inspector extension, which the CI/probe Chromium lacks -> still N/A, not filmed."
-      ],
-      "probed": true,
-      "links": []
     },
     {
       "id": "multi-agent-subagents",
@@ -1175,36 +1136,6 @@
       "group": "Backend",
       "child": true,
       "docPath": "backend/agent-runner",
-      "reachable": "sidebar",
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "status": null,
-      "findings": [],
-      "notes": [],
-      "probed": false,
-      "links": []
-    },
-    {
-      "id": "backend-message-history",
-      "label": "Message history",
-      "kind": "guide",
-      "group": "Backend",
-      "child": true,
-      "docPath": "backend/message-history",
-      "reachable": "sidebar",
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "status": null,
-      "findings": [],
-      "notes": [],
-      "probed": false,
-      "links": []
-    },
-    {
-      "id": "backend-self-managed-agents",
-      "label": "Self-managed agents",
-      "kind": "guide",
-      "group": "Backend",
-      "child": true,
-      "docPath": "backend/self-managed-agents",
       "reachable": "sidebar",
       "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
       "status": null,

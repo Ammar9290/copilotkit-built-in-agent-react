@@ -101,14 +101,4 @@ export const routes: RouteMeta[] = [
     statusNote:
       "Both published components mounted verbatim on the default agent; only the useHumanInTheLoop one can fire. z.record(z.unknown()) is zod-3 syntax.",
   },
-  {
-    path: "/webmcp",
-    hasDemo: true,
-    title: "WebMCP",
-    docPath: "/webmcp",
-    summary: "A frontend tool mirrored onto document.modelContext for WebMCP-aware browser agents.",
-    status: "partial",
-    statusNote:
-      "Registration is verbatim, but both samples call searchOrders(), which the page never defines, so every call throws. Needs Chrome 149+ with WebMCP enabled.",
-  },
 ];
