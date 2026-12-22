@@ -4,7 +4,8 @@
  * Demo routes are `<route>/demo-chat` (frontend/src/app/<route>/demo-chat/page.tsx). Statuses and findings:
  * assignment.json / FINDINGS.md. Only ✅ pages are filmed; page actions are in actions/bia.actions.ts.
  * Line ranges were resolved from the source harness's code anchors on 2026-12-01.
- * Not registered: Backend-section pages (incl. Inspector), Intelligence and Deploy (QA-RULES §9).
+ * Not registered: Intelligence, Deploy and the Backend-section pages still excluded (Inspector, Write your own AG-UI
+ * agent, AgentRunner and persistence; QA-RULES §9). Six Backend pages are in by the owner's decision (end of the list).
  */
 import { definePages } from '../core/types';
 
@@ -101,6 +102,7 @@ export const PAGES = definePages([
     endLine: 50,
     extraTabs: [{"filePath": "frontend/src/app/prebuilt-components/chat-controls/_demo/snippets.tsx", "startLine": 52, "endLine": 66}, {"filePath": "frontend/src/app/prebuilt-components/chat-controls/_demo/snippets.tsx", "startLine": 88, "endLine": 103}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
     prompt: "Tell me a joke",
+    prompts: ["Tell me a joke", "Give me a fun fact about owls"],
     waitAfterPromptMs: 2500,
     timeouts: SLOW,
   },
@@ -576,6 +578,8 @@ export const PAGES = definePages([
     extraTabs: [{"filePath": "frontend/src/app/human-in-the-loop/_demos/gen-ui-interrupt/page.tsx", "startLine": 26, "endLine": 73}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
     prompt: "Book an intro call with the sales team to discuss pricing.",
     waitAfterPromptMs: 3000,
+    // ADDED 2026-12-22: the page's answer is the interrupt UI, not chat text; a text-only reply is not a pass.
+    expectUi: [{ name: "time-picker-card", selector: '[data-testid="time-picker-card"]' }],
     timeouts: SLOW,
   },
   {
@@ -590,6 +594,8 @@ export const PAGES = definePages([
     extraTabs: [{"filePath": "frontend/src/app/human-in-the-loop/_demos/interrupt-headless/page.tsx", "startLine": 72, "endLine": 147}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
     prompt: "Book an intro call with the sales team to discuss pricing.",
     waitAfterPromptMs: 3000,
+    // ADDED 2026-12-22: the page's answer is the interrupt UI, not chat text; a text-only reply is not a pass.
+    expectUi: [{ name: "interrupt-slot-buttons", selector: '[data-testid^="interrupt-headless-slot-"]' }],
     timeouts: SLOW,
   },
   {
@@ -844,6 +850,102 @@ export const PAGES = definePages([
     waitAfterPromptMs: 3000,
     // The page's answer is the drawn component (an inline chat surface), with no chat text.
     demo: { render: { selector: '[data-generative-ui-chat-surface]', timeoutMs: 90000, beatMs: 2500, isReply: true, required: "The agent never drew the component in the chat." } },
+    timeouts: SLOW,
+  },
+  // ── Backend section pages (added 2026-12-22, taken out of the QA-RULES §9 Backend exclusion by the owner's
+  // decision; only these six). Appended at the end so no existing clip is renumbered. Steps: BACKEND_ACTIONS
+  // in actions/bia.actions.ts (chat on the page's runtime, then the event log / route probes it documents).
+  {
+    id: "backend-copilot-runtime",
+    name: "Copilot Runtime",
+    videoName: "CopilotRuntime",
+    docPath: "backend/copilot-runtime",
+    route: "backend/copilot-runtime",
+    ideFile: "frontend/src/app/api/copilotkit-copilot-runtime/[[...slug]]/route.ts",
+    startLine: 13,
+    endLine: 41,
+    extraTabs: [{"filePath": "frontend/src/app/backend/copilot-runtime/demo-chat/page.tsx", "startLine": 27, "endLine": 35}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
+    prompt: "What can you do?",
+    waitAfterPromptMs: 2500,
+    timeouts: SLOW,
+  },
+  {
+    id: "backend-runtime-endpoints",
+    name: "Runtime HTTP endpoints",
+    videoName: "RuntimeEndpoints",
+    docPath: "backend/runtime-endpoints",
+    route: "backend/runtime-endpoints",
+    ideFile: "frontend/src/app/backend/runtime-endpoints/demo-chat/page.tsx",
+    startLine: 90,
+    endLine: 102,
+    extraTabs: [{"filePath": "frontend/src/app/backend/runtime-endpoints/demo-chat/page.tsx", "startLine": 39, "endLine": 51}, {"filePath": "frontend/src/app/api/copilotkit-adapter-single/[[...slug]]/route.ts", "startLine": 5, "endLine": 20}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
+    prompt: "Hello",
+    prompts: ["Hello", "Say hi in five words."],
+    waitAfterPromptMs: 2500,
+    timeouts: SLOW,
+  },
+  {
+    id: "backend-custom-agent",
+    name: "Use any model router",
+    videoName: "UseAnyModelRouter",
+    docPath: "backend/custom-agent",
+    route: "backend/custom-agent",
+    ideFile: "frontend/src/copilotkit/backend/factory/aisdk.ts",
+    startLine: 6,
+    endLine: 21,
+    extraTabs: [{"filePath": "frontend/src/copilotkit/backend/factory/tanstack.ts", "startLine": 6, "endLine": 24}, {"filePath": "frontend/src/app/backend/custom-agent/demo-chat/page.tsx", "startLine": 62, "endLine": 65}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
+    prompt: "Tell me a one-line joke.",
+    prompts: ["Tell me a one-line joke.", "Name three planets."],
+    waitAfterPromptMs: 2500,
+    timeouts: SLOW,
+  },
+  {
+    id: "backend-ag-ui",
+    name: "Connect AG-UI agents",
+    videoName: "ConnectAGUIAgents",
+    docPath: "backend/ag-ui",
+    route: "backend/ag-ui",
+    ideFile: "frontend/src/app/backend/ag-ui/demo-chat/doc-samples.tsx",
+    startLine: 14,
+    endLine: 39,
+    extraTabs: [{"filePath": "frontend/src/app/backend/ag-ui/demo-chat/page.tsx", "startLine": 61, "endLine": 65}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
+    prompt: "Summarize what AG-UI is in one sentence.",
+    prompts: ["Summarize what AG-UI is in one sentence.", "Roll a 20-sided die."],
+    waitAfterPromptMs: 2500,
+    timeouts: SLOW,
+  },
+  {
+    id: "runtime-server-adapter",
+    name: "Deploy to any runtime",
+    videoName: "DeployToAnyRuntime",
+    docPath: "runtime-server-adapter",
+    route: "runtime-server-adapter",
+    ideFile: "frontend/src/app/api/copilotkit-adapter-multi/[...path]/route.ts",
+    startLine: 4,
+    endLine: 18,
+    extraTabs: [{"filePath": "frontend/src/app/api/copilotkit-adapter-single/[[...slug]]/route.ts", "startLine": 5, "endLine": 20}, {"filePath": "frontend/src/app/api/copilotkit-adapter-hooks/[[...slug]]/route.ts", "startLine": 13, "endLine": 49}, {"filePath": "frontend/src/app/runtime-server-adapter/demo-chat/page.tsx", "startLine": 92, "endLine": 101}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
+    prompt: "Hello",
+    prompts: ["Hello", "Say hi in five words.", "Name one color."],
+    waitAfterPromptMs: 2500,
+    timeouts: SLOW,
+  },
+  {
+    id: "auth",
+    name: "Authentication",
+    videoName: "Authentication",
+    docPath: "auth",
+    route: "auth",
+    ideFile: "frontend/src/app/api/copilotkit-auth/[[...slug]]/route.ts",
+    startLine: 24,
+    endLine: 60,
+    extraTabs: [{"filePath": "frontend/src/app/auth/demo-chat/auth-demo.tsx", "startLine": 102, "endLine": 142}, {"filePath": "frontend/package.json", "startLine": 16, "endLine": 55}],
+    prompt: "Who am I talking to? Answer in one line.",
+    prompts: ["Who am I talking to? Answer in one line.", "Are you still there?"],
+    // CHANGED: the demo opens on a sign-in card with no chat box until "Sign in", so the engine's fixed 15 s
+    // chat-ready wait would fail first. demoMayError only skips that wait (the route itself loads fine, HTTP 200);
+    // the take's first step clicks Sign in and every later step checks the chat.
+    demoMayError: true,
+    waitAfterPromptMs: 2500,
     timeouts: SLOW,
   },
 ]);

@@ -240,7 +240,10 @@ async function showErrorBanner(page: Page): Promise<void> {
  * path. On these full-height chat pages the recorder's send never reached the runtime (no user
  * message appeared), while type + Enter works on the same page. Then wait for the reply as usual.
  */
-const RENDERS_SURFACE = (id: string) => /^components/.test(id);
+// CHANGED 2026-12-22: was /^components/, which matched no page id (they start with generative-ui-), so the
+// surface check never ran and a text-only answer (a clarifying question) passed as a rendered component.
+const RENDERS_SURFACE = (id: string) =>
+  /^generative-ui-components(-surfaces|-catalogs|-transports)?$/.test(id);
 const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
   const { getAssistantMessageCount } = await import('../core/actions');
   const input = page.locator('textarea:visible, [contenteditable="true"]:visible').first();
@@ -503,13 +506,30 @@ const genuiTake: PageActionHandler = async (page, config, _root, ctx) => {
   }
   void surfaceContent;
   const reply = await lastReply(page)();
-  void checkpoint('reply', 'agent reply text', async () => reply);
+  // A generated surface is the reply on these pages (often with no chat text at all).
+  void checkpoint('reply', 'agent reply text or a rendered surface', async () => reply,
+    { ok: (seen) => seen !== null || (after > before && shown > 0) });
   void checkpoint('surface', 'generative-UI surface rendered', async () =>
     after > before ? `${after - before} new surface(s)` : null,
   );
   if (after > before && shown > 0) {
     ctx.warn('A generative-UI surface rendered in this take: the known failure did not reproduce.');
     await sleep(2500);
+    if (config.id === 'generative-ui-components-state-and-actions') {
+      // The page's point: ProductCard.inCart is bound to app state the agent never sets. Change the
+      // cart from the app and the rendered card must follow.
+      const add = page.getByRole('button', { name: 'App: add p1' }).first();
+      if (await add.isVisible().catch(() => false)) {
+        mark('click', 'App: add p1');
+        await glideClick(page, add);
+        const bound = await page.getByText('In cart: 1').first()
+          .waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+        void checkpoint('bind', 'the rendered ProductCard follows the app cart (In cart: 1)', () =>
+          probeText(page.getByText('In cart: 1').first()), { ok: () => bound });
+        if (!bound) ctx.fail('The rendered ProductCard did not follow the app state (In cart never changed).');
+        await sleep(2500);
+      }
+    }
     return;
   }
   // Rest on the result so the viewer can see that nothing rendered.
@@ -781,6 +801,182 @@ export const runAgentTriggerAction: PageActionHandler = async (page, _config, _r
   void checkpoint('reply', 'agent reply after Run agent', lastReply(page));
   if (!ok) ctx.fail('No agent reply after clicking "Run agent".');
   await sleep(2500);
+};
+
+/**
+ * Open, close, and feedback: the controlled sidebar starts closed (`chatOpen` false), so its
+ * composer is off-screen until the page's own "Ask the assistant" button (outside the sidebar)
+ * opens it. Open it with that button, chat, then switch to the feedback tab, chat there and click
+ * the reply's thumbs-up: the page's `onThumbsUp` handler shows up in the analytics readout.
+ */
+export const runChatControlsAction: PageActionHandler = async (page, config, root, ctx) => {
+  const ask = page.getByRole('button', { name: 'Ask the assistant' }).first();
+  await ask.waitFor({ state: 'visible', timeout: 60000 });
+  await sleep(1500);
+  mark('click', 'Ask the assistant (outside the sidebar)');
+  await glideClick(page, ask);
+  const opened = await page.locator('textarea:visible').first()
+    .waitFor({ state: 'visible', timeout: 15000 }).then(() => true).catch(() => false);
+  void checkpoint('open', 'sidebar opened by the button outside it', async () => (opened ? 'sidebar open' : null));
+  if (!opened) {
+    ctx.fail('The sidebar never opened from the "Ask the assistant" button.');
+    return;
+  }
+  await sleep(1500);
+  await keyboardSend(page, config, root, ctx);
+
+  mark('click', 'Thumbs feedback tab');
+  await glideClick(page, page.locator('[data-testid="tab-feedback"]').first());
+  await sleep(2000);
+  await keyboardSend(page, { ...config, prompt: config.prompts?.[1] ?? config.prompt }, root, ctx);
+  const thumb = page.locator('[data-testid="copilot-thumbs-up-button"]').last();
+  const shown = await thumb.waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false);
+  if (!shown) {
+    void checkpoint('feedback', 'thumbs-up button on the assistant reply', async () => null);
+    ctx.fail('No thumbs-up button on the assistant reply.');
+    return;
+  }
+  mark('click', 'thumbs up');
+  await glideClick(page, thumb);
+  const logged = await page.locator('[data-testid="feedback-event"]').first()
+    .waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+  void checkpoint('feedback', 'onThumbsUp ran (analytics.track call listed)', () =>
+    probeText(page.locator('[data-testid="feedback-event"]').first()));
+  if (!logged) ctx.fail('Clicking thumbs-up did not call the page\'s onThumbsUp handler.');
+  await sleep(3000);
+};
+
+/**
+ * Backend pages (Copilot Runtime, Runtime HTTP endpoints, Use any model router, Connect AG-UI
+ * agents, Deploy to any runtime, Authentication). Their demos are a chat on the page's runtime plus
+ * harness readouts: a raw AG-UI event log and a probe panel that sends each documented route the
+ * request the page describes and badges the status against the page's expected one. A take is a
+ * list of steps:
+ *   tap      click a control (CSS selector), e.g. a transport / agent / mode button
+ *   prompt   type a message and wait for the agent's reply (keyboard take)
+ *   send     type a message and press Enter without waiting for a reply (a request that must fail)
+ *   expect   wait for an element; missing = the page's promised result did not happen
+ *   probes   press the probe panel's Run all; every row with an expected status must match it
+ */
+type BackendStep =
+  | { tap: string; label: string; holdMs?: number }
+  | { prompt: string }
+  | { send: string }
+  | { expect: string; label: string; fail: string; timeoutMs?: number }
+  | { probes: true }
+  | { holdMs: number };
+
+function backendTake(steps: BackendStep[]): PageActionHandler {
+  return async (page, config, root, ctx) => {
+    for (const s of steps) {
+      if ('tap' in s) {
+        const el = page.locator(s.tap).first();
+        await el.waitFor({ state: 'visible', timeout: 60000 });
+        mark('click', s.label);
+        await glideClick(page, el);
+        await sleep(s.holdMs ?? 2500);
+      } else if ('prompt' in s) {
+        await keyboardSend(page, { ...config, prompt: s.prompt }, root, ctx);
+      } else if ('send' in s) {
+        const input = page.locator('textarea:visible').first();
+        await input.waitFor({ state: 'visible', timeout: 60000 });
+        await glideClick(page, input);
+        await page.keyboard.type(s.send, { delay: 45 });
+        await sleep(400);
+        mark('action', `send "${s.send}"`);
+        await page.keyboard.press('Enter');
+        await sleep(1500);
+      } else if ('expect' in s) {
+        const el = page.locator(s.expect).first();
+        const ok = await el.waitFor({ state: 'visible', timeout: s.timeoutMs ?? 30000 }).then(() => true).catch(() => false);
+        void checkpoint(s.label, s.label, () => probeText(page.locator(s.expect).first()), { ok: () => ok });
+        if (!ok) ctx.fail(s.fail);
+        else await glideTo(page, el, 2500);
+      } else if ('probes' in s) {
+        const runAll = page.locator('[data-testid="http-probe"] button', { hasText: 'Run all' }).first();
+        await runAll.waitFor({ state: 'visible', timeout: 30000 });
+        mark('click', 'probe panel: Run all');
+        await glideClick(page, runAll);
+        await page.waitForFunction(
+          () => Array.from(document.querySelectorAll('[data-probe]')).every((r) => r.getAttribute('data-status')),
+          undefined,
+          { timeout: 30000, polling: 500 },
+        ).catch(() => {});
+        const rows = await page.$$eval('[data-probe]', (els) => els.map((e) => ({
+          label: e.getAttribute('data-probe') ?? '',
+          status: e.getAttribute('data-status') ?? '',
+          expect: e.getAttribute('data-expect') ?? '',
+        }))).catch(() => [] as { label: string; status: string; expect: string }[]);
+        const bad = rows.filter((r) => r.expect && r.status !== r.expect);
+        void checkpoint('probes', 'every probed route answers with the status the page documents', async () =>
+          rows.map((r) => `${r.label}: ${r.status || '-'}${r.expect ? ` (expect ${r.expect})` : ''}`).join('; ') || null,
+        { ok: () => rows.length > 0 && bad.length === 0 });
+        if (!rows.length) ctx.fail('The probe panel showed no rows.');
+        else if (bad.length) ctx.fail(`Routes answered differently from the page: ${bad.map((r) => `${r.label} ${r.status} (doc: ${r.expect})`).join(', ')}`);
+        await glideTo(page, page.locator('[data-testid="http-probe"]').first(), 3000);
+      } else {
+        await sleep(s.holdMs);
+      }
+    }
+  };
+}
+
+const RUN_FINISHED = '[data-testid="raw-event-log"] [data-event-type="RUN_FINISHED"]';
+
+export const BACKEND_ACTIONS: Record<string, PageActionHandler> = {
+  // The chat names no agent, so the runtime's `default` answers; the raw log shows the AG-UI run;
+  // /info lists `default` and a run for an unregistered key is refused.
+  'backend-copilot-runtime': backendTake([
+    { prompt: 'What can you do?' },
+    { expect: RUN_FINISHED, label: 'RUN_FINISHED in the raw AG-UI event log', fail: 'The raw event log never showed RUN_FINISHED.' },
+    { probes: true },
+  ]),
+  // Provider and handler pairs: omitted and false chat, true fails at discovery; then the route table.
+  'backend-runtime-endpoints': backendTake([
+    { prompt: 'Hello' },
+    { tap: '[data-mode="rest"]', label: 'useSingleEndpoint={false}' },
+    { prompt: 'Say hi in five words.' },
+    { probes: true },
+    // Last: the discovery error opens CopilotKit's dev Inspector over the page.
+    { tap: '[data-mode="single"]', label: 'useSingleEndpoint={true} (mismatched)', holdMs: 4000 },
+    { expect: '[data-testid="transport-error"]', label: 'discovery fails with useSingleEndpoint={true}', fail: 'No discovery error with useSingleEndpoint={true} against the multi-route runtime.' },
+  ]),
+  // Factory mode: the AI SDK and TanStack AI Quick Start agents, each as its own runtime agent.
+  'backend-custom-agent': backendTake([
+    { prompt: 'Tell me a one-line joke.' },
+    { expect: RUN_FINISHED, label: 'RUN_FINISHED from the AI SDK factory', fail: 'The AI SDK factory run never finished.' },
+    { tap: '[data-agent="factory-tanstack"]', label: 'Quick Start · TanStack AI' },
+    { prompt: 'Name three planets.' },
+    { expect: RUN_FINISHED, label: 'RUN_FINISHED from the TanStack AI factory', fail: 'The TanStack AI factory run never finished.' },
+  ]),
+  // useAgent + agent.subscribe on research-agent: the reply, then a tool call in the event stream.
+  'backend-ag-ui': backendTake([
+    { prompt: 'Summarize what AG-UI is in one sentence.' },
+    { expect: RUN_FINISHED, label: 'RUN_FINISHED in the subscribed event stream', fail: 'The subscribed event stream never showed RUN_FINISHED.' },
+    { prompt: 'Roll a 20-sided die.' },
+    { expect: '[data-testid="raw-event-log"] [data-event-type="TOOL_CALL_END"]', label: 'TOOL_CALL_END for roll_dice', fail: 'No TOOL_CALL_END in the event stream for the dice roll.' },
+  ]),
+  // Next.js App Router adapter: multi-route, single-route and the lifecycle-hooks handler.
+  'runtime-server-adapter': backendTake([
+    { prompt: 'Hello' },
+    { probes: true },
+    { tap: '[data-mode="single"]', label: 'Single-route handler' },
+    { prompt: 'Say hi in five words.' },
+    { probes: true },
+    { tap: '[data-mode="hooks"]', label: 'Hooks · with Authorization' },
+    { prompt: 'Name one color.' },
+    { probes: true },
+    { tap: '[data-mode="hooks-no-auth"]', label: 'Hooks · no header', holdMs: 4000 },
+    { probes: true },
+  ]),
+  // Sign in (headers set) and chat; sign out (no header) and the runtime rejects the next message.
+  auth: backendTake([
+    { tap: '[data-testid="auth-sign-in-button"]', label: 'Sign in' },
+    { prompt: 'Who am I talking to? Answer in one line.' },
+    { tap: '[data-testid="auth-sign-out-button"]', label: 'Sign out' },
+    { send: 'Are you still there?' },
+    { expect: '[data-testid="auth-demo-error"]', label: 'runtime rejected the signed-out request', fail: 'Signed out, the message was not rejected.', timeoutMs: 45000 },
+  ]),
 };
 
 /**

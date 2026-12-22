@@ -121,11 +121,11 @@
       "child": true,
       "docPath": "prebuilt-components/chat-controls",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
-        "2026-12-07: CI probe 47825746687 failed 0/2 on a recorder click timeout (locator.click 30s) before the sidebar opened; not yet diagnosed as doc vs harness, status kept N/A.",
-        "Not in the team doc; the source harness marks it unverified (TanStack chat() threadId note). Not tested: needs a probe before a status."
+        "2026-12-22: route checked against the live doc (unchanged, verbatim). The 2026-12-07 click timeout was harness trouble: the generic take typed into the controlled sidebar while it was still closed (chatOpen false). New page action opens it with the page's own \"Ask the assistant\" button, chats, then rates a reply on the feedback tab.",
+        "2026-12-22: local probe 2/2 pass on CopilotKit 1.92.0: the button outside the sidebar opens it, the agent replies, and the thumbs-up runs the page's onThumbsUp (analytics.track call listed)."
       ],
       "probed": true,
       "links": []
@@ -385,9 +385,9 @@
         5
       ],
       "notes": [
-        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #5."
+        "Issue: the doc's prompt \"Compare the Starter, Team, and Enterprise plans in a table\" gets a clarifying question (\"Which product or service are these plans for?\") and no render_ui call; no table renders. With plan data in the prompt the table renders. FINDINGS.md #5. Local probe 2/2 fail on CopilotKit 1.92.0 (npm latest 1.93.1 not installed), 2026-12-22."
       ],
-      "probed": false,
+      "probed": true,
       "links": [],
       "clip": null
     },
@@ -404,9 +404,9 @@
         2
       ],
       "notes": [
-        "Issue: On CopilotKit 1.92.0 the render_ui schema error is gone, but the agent only replies with a clarifying question and renders nothing in the surface (CI probe 2026-12-09). FINDINGS.md #2."
+        "Issue: \"show me cheap running shoes\" gets a clarifying question (budget, men's or women's) and no render_ui call; the row never swaps. FINDINGS.md #2. Local probe 2/2 fail on CopilotKit 1.92.0 (npm latest 1.93.1 not installed), 2026-12-22."
       ],
-      "probed": false,
+      "probed": true,
       "links": [],
       "clip": null
     },
@@ -418,14 +418,12 @@
       "child": true,
       "docPath": "generative-ui/components/catalogs",
       "reachable": "sidebar",
-      "status": "❌",
-      "findings": [
-        10
-      ],
+      "status": "✅",
+      "findings": [],
       "notes": [
-        "Issue: The agent run fails before any reply (the BuiltInAgent `render_ui` tool schema is rejected), so nothing renders. Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #10."
+        "2026-12-22: now working. Local probe 2/2 pass twice on CopilotKit 1.92.0 (npm latest 1.93.1 not installed): \"Show me three running shoes in a product grid\" renders the shopUI ProductGrid (the surface check now runs). Finding #10 removed."
       ],
-      "probed": false,
+      "probed": true,
       "links": [],
       "clip": null
     },
@@ -666,9 +664,9 @@
         8
       ],
       "notes": [
-        "Issue: Nothing rendered: no generative-UI component after the run finished (reply: \"\")… Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #8."
+        "Issue: the model wraps the ProductCards in a `Column` the one-component catalog lacks; render_ui rejects it (applied 0, unknown component \"Column\") and the chat shows an empty message. FINDINGS.md #8. Local probe 2/2 fail on CopilotKit 1.92.0 (npm latest 1.93.1 not installed), 2026-12-22."
       ],
-      "probed": false,
+      "probed": true,
       "links": [],
       "clip": null
     },
@@ -702,9 +700,9 @@
         9
       ],
       "notes": [
-        "Issue: On CopilotKit 1.92.0 the render_ui schema error is gone, but the agent only replies with a clarifying question and renders no table (CI probe 2026-12-09). FINDINGS.md #9."
+        "Issue: the Components prompt gets a clarifying question and no tool call; no table renders. FINDINGS.md #9. Local probe 2/2 fail on CopilotKit 1.92.0 (npm latest 1.93.1 not installed), 2026-12-22."
       ],
-      "probed": false,
+      "probed": true,
       "links": [],
       "clip": null
     },
@@ -757,9 +755,9 @@
         11
       ],
       "notes": [
-        "Issue: Generated components failed to render: A2UI render error: Cannot read properties… Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #11."
+        "Issue: every generate_a2ui call returns {\"error\":\"Secondary LLM returned a non-string result (expected a JSON string)…\"}: the doc-linked Built-in Agent example expects chat({ stream: false }) to return a string, @tanstack/ai 0.71.0 returns { text, chunks }. FINDINGS.md #11. Local probe 2/2 fail on CopilotKit 1.92.0 (npm latest 1.93.1 not installed), 2026-12-22."
       ],
-      "probed": false,
+      "probed": true,
       "links": [],
       "clip": null
     },
@@ -932,9 +930,10 @@
         1
       ],
       "notes": [
+        "Issue: the agent answers in text and never emits an interrupt (the page itself says interrupts are unavailable on the Built-in Agent); the time picker never renders. FINDINGS.md #1. Local probe 2/2 fail on CopilotKit 1.92.0 (npm latest 1.93.1 not installed), 2026-12-22.",
         "Not in the team doc; source harness: the page says interrupts are unavailable on the built-in agent and nothing emits one (FINDINGS.md #1)."
       ],
-      "probed": false,
+      "probed": true,
       "links": []
     },
     {
@@ -950,9 +949,10 @@
         1
       ],
       "notes": [
+        "Issue: no interrupt is ever emitted, so the slot buttons never render (the page says interrupts are unavailable on the Built-in Agent). FINDINGS.md #1. Local probe 2/2 fail on CopilotKit 1.92.0 (npm latest 1.93.1 not installed), 2026-12-22.",
         "Not in the team doc; source harness: needs interrupts the built-in agent does not emit (FINDINGS.md #1)."
       ],
-      "probed": false,
+      "probed": true,
       "links": []
     },
     {
@@ -1025,9 +1025,9 @@
         4
       ],
       "notes": [
-        "Issue: The agent run finished with nothing rendered (9s in): no assistant message or UI… Recording failed in CI on 2026-12-07 (run 47831805296); set ❌ by the owner. FINDINGS.md #4."
+        "Issue: the MCP tool runs (echo -> \"Echo: hello\") but the run ends with finishReason tool-calls: BuiltInAgent maxSteps defaults to 1 and the samples never set it, so no answer and an empty chat. FINDINGS.md #4. Local probe 2/2 fail on CopilotKit 1.92.0 (npm latest 1.93.1 not installed), 2026-12-22."
       ],
-      "probed": false,
+      "probed": true,
       "links": [],
       "clip": null
     },
@@ -1077,11 +1077,13 @@
       "child": true,
       "docPath": "backend/copilot-runtime",
       "reachable": "sidebar",
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "status": null,
+      "status": "✅",
       "findings": [],
-      "notes": [],
-      "probed": false,
+      "notes": [
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion (only this and five other Backend pages). Route checked against the live doc: samples already current (no useSingleEndpoint on the step-2 provider, default agent on openai:gpt-6-luna).",
+        "2026-12-22: local probe 2/2 pass on CopilotKit 1.92.0: the agent-less chat reaches the `default` agent (RUN_FINISHED in the raw event log), GET /info 200 lists `default`, a run for the unregistered `my_agent` key 404s, as the page says."
+      ],
+      "probed": true,
       "links": []
     },
     {
@@ -1092,11 +1094,13 @@
       "child": true,
       "docPath": "backend/runtime-endpoints",
       "reachable": "sidebar",
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "status": null,
+      "status": "✅",
       "findings": [],
-      "notes": [],
-      "probed": false,
+      "notes": [
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion (only this and five other Backend pages). Route checked against the live doc (Express sample, provider/handler pairs, route tables): already current.",
+        "2026-12-22: local probe 2/2 pass on CopilotKit 1.92.0: useSingleEndpoint omitted and false chat, true fails discovery with a 404 (runtime_info_fetch_failed); every route probe matches the page (info 200, inspector-metadata 204, threads 403, clear 403, unknown agent 404, fresh-thread connect 200, malformed stop bodies 400, single-route envelope 200)."
+      ],
+      "probed": true,
       "links": []
     },
     {
@@ -1107,11 +1111,13 @@
       "child": true,
       "docPath": "backend/custom-agent",
       "reachable": "sidebar",
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "status": null,
+      "status": "✅",
       "findings": [],
-      "notes": [],
-      "probed": false,
+      "notes": [
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion (only this and five other Backend pages). Route checked against the live doc (createCopilotRuntimeHandler naming, gpt-6-luna, TanStack tools spread): already current.",
+        "2026-12-22: local probe 2/2 pass on CopilotKit 1.92.0: the AI SDK and TanStack AI Quick Start factory agents both reply (RUN_FINISHED in the raw event log). The Reasoning samples need ANTHROPIC_API_KEY, which this harness does not have; not tested."
+      ],
+      "probed": true,
       "links": []
     },
     {
@@ -1152,11 +1158,13 @@
       "child": true,
       "docPath": "backend/ag-ui",
       "reachable": "sidebar",
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "status": null,
+      "status": "✅",
       "findings": [],
-      "notes": [],
-      "probed": false,
+      "notes": [
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion (only this and five other Backend pages). Route checked against the live doc: the new 'How agents slot into the runtime' HttpAgent sample is already shown.",
+        "2026-12-22: local probe 2/2 pass on CopilotKit 1.92.0: useAgent returns the runtime proxy for research-agent; agent.subscribe receives the run (RUN_FINISHED) and the roll_dice tool call (TOOL_CALL_END). A hydration error on the first runs came from the harness readout printing the random threadId; fixed in the readout (HARNESS)."
+      ],
+      "probed": true,
       "links": []
     },
     {
@@ -1167,11 +1175,13 @@
       "child": true,
       "docPath": "runtime-server-adapter",
       "reachable": "sidebar",
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "status": null,
+      "status": "✅",
       "findings": [],
-      "notes": [],
-      "probed": false,
+      "notes": [
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion (only this and five other Backend pages). Doc unchanged since the snapshot; route verbatim.",
+        "2026-12-22: local probe 2/2 pass on CopilotKit 1.92.0 (Next.js App Router adapter): multi-route, single-route and hooks-with-header handlers all chat with an auto-detecting provider; probes /info 200, envelope 200, hooks 200, hooks without Authorization 401."
+      ],
+      "probed": true,
       "links": []
     },
     {
@@ -1182,11 +1192,13 @@
       "child": true,
       "docPath": "auth",
       "reachable": "sidebar",
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "status": null,
+      "status": "✅",
       "findings": [],
-      "notes": [],
-      "probed": false,
+      "notes": [
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion (only this and five other Backend pages). Doc unchanged since the snapshot; demo is the page's embedded showcase demo (onRequest bearer gate).",
+        "2026-12-22: local probe 2/2 pass on CopilotKit 1.92.0: signed in (headers set) the agent replies; signed out, the next message is rejected with the runtime's 401 (shown in the amber banner), as the page's \"check the gate\" step says."
+      ],
+      "probed": true,
       "links": []
     },
     {

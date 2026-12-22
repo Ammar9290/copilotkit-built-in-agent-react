@@ -8,7 +8,9 @@ import { type Page } from 'playwright';
 
 import { waitForPageReady } from '../core/page-ready';
 import {
+  BACKEND_ACTIONS,
   runA2uiDynamicAction,
+  runChatControlsAction,
   runGenuiAction,
   runHeadlessThreadsAction,
   runKeyboardSendAction,
@@ -38,8 +40,12 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'custom-look-and-feel-headless-ui': runKeyboardSendAction,
   // Slot markers' copy badges are <button>s labelled "...SendButton"; the shared chatSubmit selector would click them.
   'custom-look-and-feel-slots': runKeyboardSendAction,
+  // The controlled sidebar starts closed: open it with the page's own button, then rate a reply.
+  'prebuilt-components-chat-controls': runChatControlsAction,
   'prebuilt-components-copilot-threads-drawer': runThreadsDrawerAction,
   'headless-threads': runHeadlessThreadsAction,
+  // Backend pages: chat on the page's runtime, then the event log / route probes it documents.
+  ...BACKEND_ACTIONS,
 };
 
 export async function executePageAction(

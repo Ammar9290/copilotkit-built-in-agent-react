@@ -63,7 +63,8 @@ export function HttpProbe({ probes }: { probes: Probe[] }) {
 
   return (
     <div className="space-y-2" data-testid="http-probe">
-      <div className="flex justify-end">
+      {/* Left-aligned: CopilotKit's dev Inspector launcher floats over the top-right corner. */}
+      <div className="flex justify-start">
         <button
           type="button"
           onClick={() => probes.forEach((_, i) => void run(i))}
@@ -82,6 +83,7 @@ export function HttpProbe({ probes }: { probes: Probe[] }) {
             key={`${p.method}-${p.url}-${i}`}
             data-probe={p.label}
             data-status={done ? String(done.status) : ""}
+            data-expect={p.expect !== undefined ? String(p.expect) : ""}
             className="rounded-md border border-slate-200 p-2 text-xs dark:border-slate-700"
           >
             <div className="flex flex-wrap items-center gap-2">

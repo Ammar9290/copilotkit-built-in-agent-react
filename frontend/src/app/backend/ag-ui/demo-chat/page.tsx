@@ -1,6 +1,7 @@
 "use client";
 
 import { CopilotChat, useAgent, useFrontendTool } from "@copilotkit/react-core/v2";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 
 import { RawEventLog } from "@/app/backend/_components/raw-event-log";
@@ -27,6 +28,10 @@ function DocSamplesHost() {
 
 function AgentReadout() {
   const { agent } = useAgent({ agentId: "research-agent" });
+  // HARNESS: the threadId is a random id that differs between the server render and the client,
+  // so it is shown only after mount (otherwise this readout itself causes a hydration error).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   return (
     <dl data-testid="agent-readout" className="grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1 p-3 text-xs">
       <dt className="text-slate-500">class</dt>
@@ -40,7 +45,7 @@ function AgentReadout() {
       <dt className="text-slate-500">state</dt>
       <dd className="break-all"><code>{JSON.stringify(agent.state)}</code></dd>
       <dt className="text-slate-500">threadId</dt>
-      <dd className="break-all"><code>{agent.threadId}</code></dd>
+      <dd className="break-all"><code>{mounted ? agent.threadId : ""}</code></dd>
     </dl>
   );
 }
